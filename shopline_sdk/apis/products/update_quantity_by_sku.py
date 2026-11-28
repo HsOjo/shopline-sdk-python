@@ -1,16 +1,18 @@
-from typing import Any, Dict, List, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.bad_request_error import BadRequestError
+from shopline_sdk.models.gift import Gift
 from shopline_sdk.models.not_found_error import NotFoundError
+from shopline_sdk.models.product import Product
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityError
-
 
 class Body(BaseModel):
     """请求体模型"""
@@ -23,13 +25,12 @@ class Body(BaseModel):
     replace: Optional[bool] = None
     """Whether replacing the original quantity
       是否取代原本數量
-       - 
+       -
        true: replace the product's quantity with the number you provided
       取代原本數量
-      
+
        false: increase/decrease the quantity with the number you provided
       增加/減少數量" """
-
 
 class Response(BaseModel):
     """响应体模型"""
@@ -41,16 +42,15 @@ class Response(BaseModel):
     items: Optional[List[Dict[str, Any]]] = None
     errors: Optional[List[Dict[str, Any]]] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, body: Optional[Body] = None
+    session: aiohttp.ClientSession, body: Optional[Body] = None
 ) -> Response:
     """
     Update Quantity by SKU
-    
+
     Update all products or product variations quantity by input SKU
     更新所有相同商品貨號的商品或商品規格庫存數量
-    
+
     Path: PUT /products/update_quantity
     """
     # 构建请求 URL
@@ -64,7 +64,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.put(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

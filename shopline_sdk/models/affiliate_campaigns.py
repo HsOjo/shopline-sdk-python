@@ -1,18 +1,20 @@
 """Shopline API 数据模型 - AffiliateCampaigns"""
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .affiliate_campaign import AffiliateCampaign
-from .paginatable import Paginatable
-from .server_error import ServerError
+if TYPE_CHECKING:
+    from .affiliate_campaign import AffiliateCampaign
+    from .paginatable import Paginatable
+    from .server_error import ServerError
 
 
 class AffiliateCampaigns(BaseModel):
-    pagination: Optional[Paginatable] = None
-    items: Optional[List[AffiliateCampaign]] = None
-    proxy_service_error: Optional[ServerError] = None
+    pagination: "Optional[Paginatable]" = None
+    items: "Optional[List[AffiliateCampaign]]" = None
+    proxy_service_error: "Optional[ServerError]" = None
     last_id: Optional[str] = None
     """Last ID of result. (only for cursor base) 最後一筆 ID(適用於使用遊標取值時)"""
     limit: Optional[int] = None

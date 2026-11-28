@@ -1,30 +1,29 @@
-from typing import Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.theme import Theme
 from shopline_sdk.models.unauthorized_error import UnauthorizedError
 
-
 class Response(BaseModel):
     """响应体模型"""
     items: Optional[Theme] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, theme_key: str
+    session: aiohttp.ClientSession, theme_key: str
 ) -> Response:
     """
     Get Theme by theme key
-    
+
     To get theme with the theme_key
     用theme_key請求該主題
-    
+
     Path: GET /themes/{theme_key}
     """
     # 构建请求 URL
@@ -35,7 +34,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.get(
-            url, headers=headers
+        url, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()
@@ -54,7 +53,7 @@ async def call(
             # 默认错误处理
             raise ShoplineAPIError(
                 status_code=response.status,
-                **error_data
+                error=error_data
             )
         response_data = await response.json()
 

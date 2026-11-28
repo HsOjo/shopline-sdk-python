@@ -1,12 +1,14 @@
 """Shopline API 数据模型 - Payment"""
 
-from typing import List, Optional, Union
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .payment_config_data import PaymentConfigData
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .payment_config_data import PaymentConfigData
+    from .translatable import Translatable
+    from .status import status
 
 
 class Payment(BaseModel):
@@ -18,9 +20,9 @@ class Payment(BaseModel):
     """Percentage of Payment Fee 附加費之百分比"""
     fee_multiplier: Optional[float] = None
     """Multiplier of Payment Fee 附加費之乘數 - 假設附加費設定為10%，則 fee_percent=10%  fee_multiplier=0.1"""
-    instructions_translations: Optional[Translatable] = None
-    name_translations: Optional[Translatable] = None
-    config_data: Optional[PaymentConfigData] = None
+    instructions_translations: "Optional[Translatable]" = None
+    name_translations: "Optional[Translatable]" = None
+    config_data: "Optional[PaymentConfigData]" = None
     type: Optional[str] = None
     """Payment's Type 付款方式代碼"""
     excluded_delivery_option_ids: Optional[List[str]] = None

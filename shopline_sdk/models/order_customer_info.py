@@ -1,18 +1,22 @@
 """Shopline API 数据模型 - OrderCustomerInfo"""
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .customer import Customer
+    from .order import Order
+    from .translatable import Translatable
 
-from .translatable import Translatable
 
 
 class Custom_DataItem(BaseModel):
     """Item model for custom_data"""
     value: Optional[str] = None
-    name_translations: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None
     field_id: Optional[str] = None
-
 
 class OrderCustomerInfo(BaseModel):
     gender: Optional[str] = None

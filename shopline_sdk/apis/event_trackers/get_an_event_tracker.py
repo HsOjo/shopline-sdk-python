@@ -1,30 +1,29 @@
-from typing import Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.event_trackers import EventTrackers
 from shopline_sdk.models.not_found_error import NotFoundError
-
 
 class Params(BaseModel):
     """查询参数模型"""
     version: Optional[str] = None
     """控制 api version"""
 
-
 async def call(
-        session: aiohttp.ClientSession, id: str, params: Optional[Params] = None
+    session: aiohttp.ClientSession, id: str, params: Optional[Params] = None
 ) -> EventTrackers:
     """
     Get an Event Tracker
-    
+
     To get detailed information for a specific event tracker with its ID
      使用事件追蹤ID獲取特定第三方事件追蹤的詳細資料
-    
+
     Path: GET /event_trackers/{id}
     """
     # 构建请求 URL
@@ -43,7 +42,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.get(
-            url, params=query_params, headers=headers
+        url, params=query_params, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()
@@ -56,7 +55,7 @@ async def call(
             # 默认错误处理
             raise ShoplineAPIError(
                 status_code=response.status,
-                **error_data
+                error=error_data
             )
         response_data = await response.json()
 

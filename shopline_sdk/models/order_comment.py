@@ -1,10 +1,13 @@
 """Shopline API 数据模型 - OrderComment"""
 
-from typing import Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .media import Media
+if TYPE_CHECKING:
+    from .media import Media
+    from .order import Order
 
 
 class OrderComment(BaseModel):
@@ -24,4 +27,4 @@ class OrderComment(BaseModel):
     trackable_type: Optional[str] = None
     is_private: Optional[bool] = None
     """The type of the comment. If true, the message can only be viewed by the shop admin.  If false, the message can also be viewed by the customer.  訂單通訊的類型。若為true，則該訂單通訊只能被網店管理查看。  若為false，則顧客也可查看。"""
-    media: Optional[Media] = None
+    media: "Optional[Media]" = None

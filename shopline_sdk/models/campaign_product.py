@@ -1,10 +1,13 @@
 """Shopline API 数据模型 - CampaignProduct"""
 
-from typing import Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .money import Money
+if TYPE_CHECKING:
+    from .money import Money
+    from .product import Product
 
 
 class CampaignProduct(BaseModel):
@@ -14,4 +17,4 @@ class CampaignProduct(BaseModel):
     """Product ID 商品ID"""
     affiliate_percentage: Optional[float] = None
     """Affiliate percentage 分潤百分比"""
-    affiliate_amount: Optional[Money] = None
+    affiliate_amount: "Optional[Money]" = None

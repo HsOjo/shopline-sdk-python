@@ -1,12 +1,16 @@
 """Shopline API 数据模型 - OrderPayment"""
 
-from typing import Any, Dict, Optional, Union
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .money import Money
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .money import Money
+    from .order import Order
+    from .payment import Payment
+    from .translatable import Translatable
+    from .status import status
 
 
 class OrderPayment(BaseModel):
@@ -14,14 +18,13 @@ class OrderPayment(BaseModel):
     """Payment Method ID 付款方式ID"""
     ref_payment_id: Optional[str] = None
     """3rd party payment reference ID"""
-    payment_type: Optional[Union[Literal[
-        'ecpay', 'bank_transfer', 'cash_on_delivery', 'custom tw_711_b2c_pay', 'tw_711_pay', 'sl_logistics_ninjavan_cod', 'sl_logistics_kerry_th_cod', 'sl_logistics_ghtk_cod', 'sl_logistics_janio_cod', 'sl_logistics_poslaju_cod'], str]] = None
+    payment_type: Optional[Union[Literal['ecpay', 'bank_transfer', 'cash_on_delivery', 'custom tw_711_b2c_pay', 'tw_711_pay', 'sl_logistics_ninjavan_cod', 'sl_logistics_kerry_th_cod', 'sl_logistics_ghtk_cod', 'sl_logistics_janio_cod', 'sl_logistics_poslaju_cod'], str]] = None
     """Payment Method 付款方式"""
-    name_translations: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None
     status: Optional[Union[Literal['pending', 'failed', 'expired', 'completed', 'refunding', 'refunded'], str]] = None
     """Payment Status 付款狀態   Payment status allows:  pending 未付款  failed 付款失敗  expired 超過付款時間  completed 已付款  refunding 退款中  refunded 已退款"""
-    payment_fee: Optional[Money] = None
-    total: Optional[Money] = None
+    payment_fee: "Optional[Money]" = None
+    total: "Optional[Money]" = None
     paid_at: Optional[str] = None
     """Paid Time 付款完成時間 (UTC +0)"""
     updated_at: Optional[str] = None

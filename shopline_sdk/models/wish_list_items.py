@@ -1,15 +1,16 @@
 """Shopline API 数据模型 - WishListItems"""
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .wish_list_item import WishListItem
+if TYPE_CHECKING:
+    from .cursor_based_paginatable import CursorBasedPaginatable
+    from .wish_list_item import WishListItem
 
 
 class WishListItems(BaseModel):
     last_id: Optional[str] = None
-    """Last ID of result. 最後一筆 ID"""
     limit: Optional[int] = None
-    """Numbers of result"""
-    items: Optional[List[WishListItem]] = None
+    items: "Optional[List[WishListItem]]" = None

@@ -1,8 +1,13 @@
 """Shopline API 数据模型 - TranslatableArray"""
 
-from typing import List, Optional
-
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
 from pydantic import BaseModel, Field
+from typing_extensions import Literal
+
+if TYPE_CHECKING:
+    from .merchant import Merchant
+    from .translatable import Translatable
 
 
 class TranslatableArray(BaseModel):

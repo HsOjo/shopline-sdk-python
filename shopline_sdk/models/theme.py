@@ -1,9 +1,14 @@
 """Shopline API 数据模型 - Theme"""
 
-from typing import List, Optional, Union
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
+
+if TYPE_CHECKING:
+    from .page import Page
+    from .product import Product
+    from .status import status
 
 
 class Theme(BaseModel):

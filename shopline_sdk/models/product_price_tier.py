@@ -1,11 +1,14 @@
 """Shopline API 数据模型 - ProductPriceTier"""
 
-from typing import Optional, Union
-
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
 from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .money import Money
+if TYPE_CHECKING:
+    from .money import Money
+    from .product import Product
+    from .status import status
 
 
 class ProductPriceTier(BaseModel):
@@ -15,7 +18,7 @@ class ProductPriceTier(BaseModel):
     """Product price tier's created time 產品價格分級的創建時間"""
     updated_at: Optional[str] = None
     """Product price tier's updated time 產品價格分級的更新時間"""
-    member_price: Optional[Money] = None
+    member_price: "Optional[Money]" = None
     membership_tier_id: Optional[str] = None
     """Membership tier's ID 會員等級ID"""
     product_id: Optional[str] = None

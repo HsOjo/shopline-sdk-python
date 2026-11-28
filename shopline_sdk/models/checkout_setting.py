@@ -1,8 +1,14 @@
 """Shopline API 数据模型 - CheckoutSetting"""
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .category import Category
+    from .translatable import Translatable
+
 
 
 class Rounding_SettingConfig(BaseModel):
@@ -17,7 +23,6 @@ class Multi_CheckoutConfig(BaseModel):
     enabled: Optional[bool] = None
     cart_tags: Optional[List[Dict[str, Any]]] = None
 
-
 class CheckoutSetting(BaseModel):
     enable_fast_checkout_qty: Optional[bool] = None
     enable_tc_location_redesign: Optional[bool] = None
@@ -31,3 +36,5 @@ class CheckoutSetting(BaseModel):
     enable_subscription_autocheck: Optional[bool] = None
     rounding_setting: Optional[Rounding_SettingConfig] = None
     multi_checkout: Optional[Multi_CheckoutConfig] = None
+    enable_lock_cart_sc_product: Optional[bool] = None
+    """Whether products added to the cart from social commerce channels (live/post) are locked, so buyers cannot remove them from the cart.  是否鎖定透過社群電商（直播／貼文）加入購物車的商品，使買家無法自行從購物車移除'"""

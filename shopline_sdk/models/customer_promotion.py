@@ -1,23 +1,29 @@
 """Shopline API 数据模型 - CustomerPromotion"""
 
-from typing import List, Optional, Union
-
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
 from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .channel import Channel
+    from .channels import Channels
+    from .customer import Customer
+    from .promotion import Promotion
+    from .translatable import Translatable
+    from .status import status
+
 
 
 class Available_ChannelsItem(BaseModel):
     """Item model for available_channels"""
     id: Optional[str] = Field(default=None, alias="_id")
-    name: Optional[Translatable] = None
-
+    name: "Optional[Translatable]" = None
 
 class CustomerPromotion(BaseModel):
     id: Optional[str] = None
     """Promotion ID 優惠活動ID"""
-    title_translations: Optional[Translatable] = None
+    title_translations: "Optional[Translatable]" = None
     discount_on: Optional[Union[Literal['order', 'item', 'category'], str]] = None
     """Promotion target 優惠套用對象 - order = Entire shop 全店 item = Specific item 指定商品 category = Specific category 指定分類"""
     first_purchase_only: Optional[bool] = None

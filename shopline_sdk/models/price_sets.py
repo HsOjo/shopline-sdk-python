@@ -1,11 +1,13 @@
 """Shopline API 数据模型 - PriceSets"""
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .price_set import PriceSet
+if TYPE_CHECKING:
+    from .price_set import PriceSet
 
 
 class PriceSets(BaseModel):
-    items: Optional[List[PriceSet]] = None
+    items: "Optional[List[PriceSet]]" = None

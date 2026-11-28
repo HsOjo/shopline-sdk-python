@@ -1,25 +1,23 @@
-from typing import Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
-
 
 class Response(BaseModel):
     """响应体模型"""
     result: Optional[str] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, metafield_id: str
+    session: aiohttp.ClientSession, metafield_id: str
 ) -> Response:
     """
     Delete specific app metafield
-    
+
     To delete information of app metafield attached to current merchant by metafield ID
-    
+
     Path: DELETE /merchants/current/app_metafields/{metafield_id}
     """
     # 构建请求 URL
@@ -30,7 +28,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.delete(
-            url, headers=headers
+        url, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

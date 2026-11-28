@@ -1,9 +1,11 @@
-from typing import Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.not_found_error import NotFoundError
 from shopline_sdk.models.return_order import ReturnOrder
@@ -11,16 +13,15 @@ from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityError
 from shopline_sdk.models.update_return_order_body import UpdateReturnOrderBody as Body
 
-
 async def call(
-        session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
+    session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
 ) -> ReturnOrder:
     """
     Update return order
-    
+
     To update a return order
     更新一個退貨單
-    
+
     Path: PUT /return_orders/{id}
     """
     # 构建请求 URL
@@ -34,7 +35,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.put(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

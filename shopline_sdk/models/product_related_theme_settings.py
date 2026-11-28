@@ -1,14 +1,22 @@
 """Shopline API 数据模型 - ProductRelatedThemeSettings"""
 
-from typing import Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .cart import Cart
+    from .product import Product
+    from .settings import Settings
+    from .theme import Theme
+    from .theme_setting import ThemeSetting
+
 
 
 class Buy_Now_ButtonConfig(BaseModel):
     """Configuration model for buy_now_button"""
     enabled: Optional[bool] = None
-
 
 class ProductRelatedThemeSettings(BaseModel):
     enabled_quick_cart: Optional[bool] = None

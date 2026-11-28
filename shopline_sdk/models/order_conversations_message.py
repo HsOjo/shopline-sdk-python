@@ -1,16 +1,23 @@
 """Shopline API 数据模型 - OrderConversationsMessage"""
 
-from typing import Any, Dict, Optional, Union
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
+
+if TYPE_CHECKING:
+    from .merchant import Merchant
+    from .order import Order
+    from .order_conversation import OrderConversation
+    from .order_conversations import OrderConversations
+
 
 
 class MessageConfig(BaseModel):
     """Configuration model for message"""
     sender_id: Optional[str] = None
     """Sender ID 發送者 ID"""
-    sender_type: Optional[Union[Union[Literal['User', 'Merchant', 'Bot'], str], str]] = None
+    sender_type: "Optional[Union[Literal['User', 'Merchant', 'Bot'], str]]" = None
     """Sender Type 發送者類型"""
     created_at: Optional[str] = None
     """Created At 訊息建立時間"""
@@ -21,7 +28,6 @@ class MessageConfig(BaseModel):
     content: Optional[str] = None
     """Content 文字內容"""
     attachment: Optional[Dict[str, Any]] = None
-
 
 class OrderConversationsMessage(BaseModel):
     id: Optional[str] = None

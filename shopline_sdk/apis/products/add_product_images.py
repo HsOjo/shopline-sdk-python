@@ -1,21 +1,22 @@
-from typing import List, Optional, Union
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
 from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
+from shopline_sdk.models.bad_request_error import BadRequestError
+from shopline_sdk.models.media_upload_error import MediaUploadError
 from shopline_sdk.models.not_found_error import NotFoundError
 from shopline_sdk.models.product import Product
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityError
 
-
 class Body(BaseModel):
     """请求体模型"""
-    urls: Optional[List[str]] = None
+    urls: List[str]
     """Urls of the Images
       新增圖片之url"""
     image_type: Optional[Union[Literal['main', 'detail'], str]] = None
@@ -25,16 +26,15 @@ class Body(BaseModel):
     """Whether replacing the original images
       是否取代原本數量"""
 
-
 async def call(
-        session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
+    session: aiohttp.ClientSession, id: str, body: Body
 ) -> Product:
     """
     Add Product Images
-    
+
     Add or replace product images to an existing product.
     透過open API對現有商品進行新增或覆蓋圖片。
-    
+
     Path: POST /products/{id}/add_images
     """
     # 构建请求 URL
@@ -48,7 +48,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.post(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

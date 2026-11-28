@@ -1,34 +1,51 @@
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.customer import Customer
 from shopline_sdk.models.not_found_error import NotFoundError
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.unauthorized_error import UnauthorizedError
 
+class Params(BaseModel):
+    """查询参数模型"""
+    include_fields: Optional[List[Union[Literal['line_subscription', 'facebook_subscription', 'whatsapp_subscription'], str]]] = Field(default=None, alias="include_fields[]")
+    """Provide additional attributes in the response
+      結果添加哪些參數"""
 
 async def call(
-        session: aiohttp.ClientSession, lineId: str
+    session: aiohttp.ClientSession, lineId: str, params: Optional[Params] = None
 ) -> Customer:
     """
     Get Line Customer
-    
+
     To get detailed information for a specific customer with its Line ID
     使用顧客用來註冊的Line ID獲取特定一個顧客的詳細資料
-    
+
     Path: GET /customers/line/{lineId}
     """
     # 构建请求 URL
     url = f"customers/line/{lineId}"
+
+    # 构建查询参数
+    query_params = {}
+    if params:
+        params_dict = params.model_dump(exclude_none=True, by_alias=True)
+        for key, value in params_dict.items():
+            if value is not None:
+                query_params[key] = value
 
     # 构建请求头
     headers = {"Content-Type": "application/json"}
 
     # 发起 HTTP 请求
     async with session.get(
-            url, headers=headers
+        url, params=query_params, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

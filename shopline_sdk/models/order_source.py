@@ -1,16 +1,18 @@
 """Shopline API 数据模型 - OrderSource"""
 
-from typing import Any, Dict, Optional, Union
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
+
+if TYPE_CHECKING:
+    from .order import Order
 
 
 class OrderSource(BaseModel):
     id: Optional[str] = None
     """ID of the order source 訂單來源ID"""
-    type: Optional[Union[Literal[
-        'storefront', 'offline_store', 'offline_store_other', 'fb', 'fb_other', 'shopline_live', 'line', 'shopee', 'whatsapp', 'lazada', 'instagram', 'zalo', 'phone', 'email', 'other'], str]] = None
+    type: Optional[Union[Literal['storefront', 'offline_store', 'offline_store_other', 'fb', 'fb_other', 'shopline_live', 'line', 'shopee', 'whatsapp', 'lazada', 'instagram', 'zalo', 'phone', 'email', 'other'], str]] = None
     """Type of the order source 訂單來源類型"""
     source_id: Optional[str] = None
     """ID of the external source 外部來源id  Might be fb_fan_page_id / channel_id 可能是 fb_fan_page_id / channel_id"""

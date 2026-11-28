@@ -1,22 +1,21 @@
-from typing import List, Optional, Union
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ValidationError, Field
 from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.category import Category
 from shopline_sdk.models.paginatable import Paginatable
 from shopline_sdk.models.server_error import ServerError
 
-
 class Params(BaseModel):
     """查询参数模型"""
     previous_id: Optional[str] = None
     """The last ID of the addon products in the previous request.
-      前一筆分類的 ID 
+      前一筆分類的 ID
       beta 測試中，僅開放部分店家使用，如無法使用功能請聯絡客服窗口"""
     updated_after: Optional[str] = None
     """Filter categories by those updated after specific time.
@@ -39,34 +38,32 @@ class Params(BaseModel):
     """Could only show certain parameters in the response
       結果只顯示哪些參數"""
     created_by_filter: Optional[Union[Literal['admin', 'pos'], str]] = None
-    """Filter categories by those created by. Default 'admin'. 
+    """Filter categories by those created by. Default 'admin'.
       取得指定 created_by 的分類。預設為'admin'。"""
     with_product_set: Optional[bool] = None
     """Include product set in response. Default false.
       是否在回應中包含商品集。預設為false。"""
-    include_fields: Optional[List[str]] = Field(default=None, alias="include_fields[]")
+    include_fields: Optional[List[Union[Literal['product_count', 'banner_medias_next_schedule_at'], str]]] = Field(default=None, alias="include_fields[]")
     """Provide additional attributes in the response
       結果添加哪些參數"""
     category_ids: Optional[List[str]] = Field(default=None, alias="category_ids[]")
     """The category ids to be included in the response
       結果包含哪些分類"""
 
-
 class Response(BaseModel):
     """响应体模型"""
     items: Optional[List[Category]] = None
     pagination: Optional[Paginatable] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, params: Optional[Params] = None
+    session: aiohttp.ClientSession, params: Optional[Params] = None
 ) -> Response:
     """
     Get Categories
-    
+
     To get detailed information of couple categories sorted by time
     利用時間範圍選取與排序獲取分類資料
-    
+
     Path: GET /categories
     """
     # 构建请求 URL
@@ -85,7 +82,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.get(
-            url, params=query_params, headers=headers
+        url, params=query_params, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

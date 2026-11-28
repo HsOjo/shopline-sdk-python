@@ -1,12 +1,18 @@
 """Shopline API 数据模型 - Merchant"""
 
 from typing import Any, Dict, List, Optional, Union
-
+from typing import TYPE_CHECKING
 from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .media import Media
-from .merchant_tax import MerchantTax
+if TYPE_CHECKING:
+    from .media import Media
+    from .merchant_tax import MerchantTax
+    from .product import Product
+    from .staff import Staff
+    from .tax import Tax
+    from .status import status
+
 
 
 class Whitelisted_Ip_AddressesItem(BaseModel):
@@ -16,7 +22,6 @@ class Whitelisted_Ip_AddressesItem(BaseModel):
     address: Optional[str] = None
     updated_at: Optional[str] = None
     created_at: Optional[str] = None
-
 
 class Merchant(BaseModel):
     id: Optional[str] = None
@@ -43,9 +48,8 @@ class Merchant(BaseModel):
     """Supported function keys 支援的功能代碼"""
     supported_languages: Optional[List[str]] = None
     """Supported languages 支援的語言"""
-    logo_media: Optional[Media] = None
-    kyc_status: Optional[Union[Literal[
-        'not_yet_applied', 'basic_account_pending', 'basic_account_verified', 'basic_account_rejected', 'basic_account_reviewed', 'advanced_account_pending', 'advanced_account_verified', 'advanced_account_rejected', 'advanced_account_failed'], str]] = None
+    logo_media: "Optional[Media]" = None
+    kyc_status: Optional[Union[Literal['not_yet_applied', 'basic_account_pending', 'basic_account_verified', 'basic_account_rejected', 'basic_account_reviewed', 'advanced_account_pending', 'advanced_account_verified', 'advanced_account_rejected', 'advanced_account_failed'], str]] = None
     """KYC status KYC審核狀態"""
     admin_status: Optional[Union[Literal['normal', 'suspended'], str]] = None
     """Admin status"""
@@ -69,7 +73,7 @@ class Merchant(BaseModel):
     """POS Delivery option id"""
     brand_home_url: Optional[str] = None
     """Storefront url 店鋪地址"""
-    taxes: Optional[List[MerchantTax]] = None
+    taxes: "Optional[List[MerchantTax]]" = None
     """Tax Info of Merchant 商店稅金設定"""
     current_theme_key: Optional[str] = None
     """The theme key that the merchant is currently 商家當前正在使用的主題  Only provided when include_fields contains 'current_theme_key'  僅於include_fields傳入 'current_theme_key' 時提供"""

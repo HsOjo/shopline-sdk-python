@@ -1,23 +1,30 @@
 """Shopline API 数据模型 - Cart"""
 
 from typing import Any, Dict, List, Optional, Union
-
-from pydantic import BaseModel
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .cart_delivery import CartDelivery
-from .cart_item import CartItem
-from .coupon_item import CouponItem
-from .money import Money
-from .tax_info import TaxInfo
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .cart_delivery import CartDelivery
+    from .cart_item import CartItem
+    from .coupon_item import CouponItem
+    from .merchant import Merchant
+    from .money import Money
+    from .page import Page
+    from .payment import Payment
+    from .product import Product
+    from .tax import Tax
+    from .tax_info import TaxInfo
+    from .translatable import Translatable
+
 
 
 class Applied_Tax_InfoConfig(BaseModel):
     """Configuration model for applied_tax_info"""
-    sale: Optional[TaxInfo] = None
+    sale: "Optional[TaxInfo]" = None
     """Sale Tax 基本消費稅"""
-    Delivery: Optional[TaxInfo] = None
+    Delivery: "Optional[TaxInfo]" = None
     """Delivery Fee Tax 運費稅"""
 
 
@@ -27,7 +34,7 @@ class Inclusive_Tax_InfoConfig(BaseModel):
     tax_region_id: Optional[str] = None
     rate: Optional[float] = None
     """Tax rate 套用稅率"""
-    fee: Optional[Money] = None
+    fee: "Optional[Money]" = None
     """Tax Fee 稅金"""
     country_code: Optional[str] = None
     """ISO Country Code 稅收國家或地區（ISO 標準國家代碼）"""
@@ -41,9 +48,8 @@ class Cart_TagsItem(BaseModel):
     """The Cart Tag ID 溫層 ID"""
     priority: Optional[float] = None
     """Priority 優先度"""
-    name_translations: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None
     """Name 名稱"""
-
 
 class Cart(BaseModel):
     id: Optional[str] = None
@@ -58,7 +64,7 @@ class Cart(BaseModel):
     """Page ID 一頁式商店 (express checkout)購物車的 page_id"""
     product_id: Optional[str] = None
     """Product ID 產品ID"""
-    items: Optional[List[CartItem]] = None
+    items: "Optional[List[CartItem]]" = None
     """Cart Items 購物車項目"""
     payment_id: Optional[str] = None
     """Payment ID 金流選項ID"""
@@ -88,19 +94,19 @@ class Cart(BaseModel):
     """Delivery Address 運送地址"""
     payment_cod_type: Optional[Union[Literal['COD', 'NCOD'], str]] = None
     """Payment COD Type 貨到付款類型，COD是貨到付款; NCOD是非貨到付款"""
-    total: Optional[Money] = None
+    total: "Optional[Money]" = None
     """Total 購物車合計"""
-    subtotal: Optional[Money] = None
+    subtotal: "Optional[Money]" = None
     """Subtotal 購物車小計"""
-    applied_credits_limit: Optional[Money] = None
+    applied_credits_limit: "Optional[Money]" = None
     """Applied User Credits Limit 折抵購物金上限"""
-    applied_user_credits: Optional[Money] = None
+    applied_user_credits: "Optional[Money]" = None
     """Applied User Credits 折抵購物金"""
-    total_tax_fee: Optional[Money] = None
+    total_tax_fee: "Optional[Money]" = None
     """Total Tax Fee 稅費合計"""
-    delivery_fee: Optional[Money] = None
+    delivery_fee: "Optional[Money]" = None
     """Delivery Fee 運費"""
-    payment_fee: Optional[Money] = None
+    payment_fee: "Optional[Money]" = None
     """Payment Fee 附加費"""
     user_credit_balance: Optional[float] = None
     """User Credit Balance 購物金餘額"""
@@ -108,15 +114,15 @@ class Cart(BaseModel):
     """Applied Tax Info 已套用稅金資訊"""
     inclusive_tax_info: Optional[Inclusive_Tax_InfoConfig] = None
     """Inclusive Tax Info 商品內含稅金"""
-    custom_discount_items: Optional[List[CartItem]] = None
+    custom_discount_items: "Optional[List[CartItem]]" = None
     """Custom Discount Items 自訂折扣項目(**deprecated**)"""
-    coupons: Optional[List[CouponItem]] = None
+    coupons: "Optional[List[CouponItem]]" = None
     """Coupons Items 套用優惠項目"""
     affiliate_data: Optional[Dict[str, Dict[str, Any]]] = None
     """Cart Affiliate Data 購物車附屬屬性（社交電商場景）"""
     sale_event_info: Optional[Dict[str, Dict[str, Any]]] = None
     """Sale Event Information 直播場景資訊（社交電商場景）"""
-    deliveries: Optional[List[CartDelivery]] = None
+    deliveries: "Optional[List[CartDelivery]]" = None
     """The Delivery Options Contained In The Cart 購物車包含之送貨方式（多購物車場景）"""
     cart_tags: Optional[List[Cart_TagsItem]] = None
     """The Cart Tags Contained In The Cart 購物車包含之溫層（多購物車場景）"""

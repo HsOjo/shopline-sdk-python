@@ -1,16 +1,19 @@
 """Shopline API 数据模型 - Promotion"""
 
 from typing import Any, Dict, List, Optional, Union
-
-from pydantic import BaseModel
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .extend_promotion import ExtendPromotion
-from .link import Link
-from .media import Media
-from .money import Money
-from .promotion_condition import PromotionCondition
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .extend_promotion import ExtendPromotion
+    from .link import Link
+    from .media import Media
+    from .money import Money
+    from .payment import Payment
+    from .promotion_condition import PromotionCondition
+    from .translatable import Translatable
+    from .status import status
 
 
 class Promotion(BaseModel):
@@ -18,26 +21,25 @@ class Promotion(BaseModel):
     """Promotion ID 優惠活動ID"""
     discount_percentage: Optional[float] = None
     """Discount percentage 折扣百分比 - *Applicable when discount_type is percentage 當discount_type為percentage時適用"""
-    discount_amount: Optional[Money] = None
+    discount_amount: "Optional[Money]" = None
     discountable_quantity: Optional[int] = None
     """Quantity 獲得數量 - *When discount_type is gift, this field refers to quantity of gift 當discount_type為gift時，此為贈品數量  *When discount_type is addon, this field refers to quality of add-on 當discount_type為addon時，此為可加購數量"""
     discounted_point: Optional[int] = None
     """Amount of point to redeem gift 點數兌換 - *Applicable when discount_type is member_point_redeem_gift 當discount_type為member_point_redeem_gift時適用"""
-    discounted_price: Optional[Money] = None
+    discounted_price: "Optional[Money]" = None
     discountable_product_ids: Optional[List[str]] = None
     """Ids of Discounted product 指定商品ids"""
-    conditions: Optional[List[PromotionCondition]] = None
+    conditions: "Optional[List[PromotionCondition]]" = None
     created_at: Optional[str] = None
     """Created Time 建立時間"""
     updated_at: Optional[str] = None
     """Updated Time 更新時間"""
-    title_translations: Optional[Translatable] = None
+    title_translations: "Optional[Translatable]" = None
     discountable_category_ids: Optional[List[str]] = None
     """Ids of Discounted category 指定商品分類ids"""
     discount_on: Optional[Union[Literal['order', 'item', 'category'], str]] = None
     """Promotion target 優惠套用對象 - order = Entire shop 全店 item = Specific item 指定商品 category = Specific category 指定分類"""
-    discount_type: Optional[Union[Literal[
-        'percentage', 'amount', 'gift', 'addon', 'free_shipping', 'bundle_pricing', 'bundle_group', 'member_point_redeem_gift', 'subscription_gift'], str]] = None
+    discount_type: Optional[Union[Literal['percentage', 'amount', 'gift', 'addon', 'free_shipping', 'bundle_pricing', 'bundle_group', 'member_point_redeem_gift', 'subscription_gift'], str]] = None
     """Discount type 折扣類型 - percentage: 折扣% amount: 固定金額 gift: 贈品 addon: 加購品 free_shipping: 免運 bundle_pricing: 任選優惠 bundle_group: A+B組合優惠（紅配綠） member_point_redeem_gift: 點數兌換贈品 subscription_gift"""
     is_accumulated: Optional[bool] = None
     """Is bundle pricing or bundle pricing accumulated? 任選優惠/A+B組合優惠是否累計"""
@@ -82,16 +84,16 @@ class Promotion(BaseModel):
     """Generate promotion page and SEO sitemap or not"""
     seo_keywords: Optional[str] = None
     """SEO keywords SEO 關鍵字"""
-    seo_description_translations: Optional[Translatable] = None
-    seo_title_translations: Optional[Translatable] = None
-    link: Optional[Link] = None
+    seo_description_translations: "Optional[Translatable]" = None
+    seo_title_translations: "Optional[Translatable]" = None
+    link: "Optional[Link]" = None
     available_platforms: Optional[List[str]] = None
     """指定平台（目前僅接受 "ec", "retail", "app" 值）"""
     is_partial_free_shipping: Optional[bool] = None
     coupon_type: Optional[Union[Literal['draw', 'single', 'multi'], str]] = None
     extended_promotion_id: Optional[str] = None
     """Parent promotion id 母層活動id - *applicable when this is a child promotion"""
-    extend_promotions: Optional[List[ExtendPromotion]] = None
+    extend_promotions: "Optional[List[ExtendPromotion]]" = None
     """多階層優惠活動與條件"""
     drew_coupon_count: Optional[int] = None
     """How many times did this promotion been drew? 活動被領取次數"""
@@ -101,5 +103,5 @@ class Promotion(BaseModel):
     """優惠概況"""
     available_channel_ids: Optional[List[str]] = None
     """Ids of available channel 指定通路ids"""
-    banner_medias: Optional[Media] = None
-    term_translations: Optional[Translatable] = None
+    banner_medias: "Optional[Media]" = None
+    term_translations: "Optional[Translatable]" = None

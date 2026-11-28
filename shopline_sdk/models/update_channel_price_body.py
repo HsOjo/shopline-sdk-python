@@ -1,8 +1,13 @@
 """Shopline API 数据模型 - UpdateChannelPriceBody"""
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .channel import Channel
+
 
 
 class Price_DetailsItem(BaseModel):
@@ -11,7 +16,6 @@ class Price_DetailsItem(BaseModel):
     """The id of the variation product 商品規格ID"""
     price: float
     """The price of the product when the event is started  商品規格分店價格"""
-
 
 class UpdateChannelPriceBody(BaseModel):
     """Payload for updating product channel price"""

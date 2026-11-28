@@ -1,15 +1,15 @@
-from typing import List, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.paginatable import Paginatable
 from shopline_sdk.models.sale_product import SaleProduct
 from shopline_sdk.models.server_error import ServerError
-
 
 class Params(BaseModel):
     """查询参数模型"""
@@ -20,22 +20,20 @@ class Params(BaseModel):
     """Numbers of Orders per Page
       每頁顯示 n 筆資料"""
 
-
 class Response(BaseModel):
     """响应体模型"""
     items: Optional[List[SaleProduct]] = None
     pagination: Optional[Paginatable] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, saleId: str, params: Optional[Params] = None
+    session: aiohttp.ClientSession, saleId: str, params: Optional[Params] = None
 ) -> Response:
     """
     Get sale products
-    
+
     To get sale products
     取得直播商品
-    
+
     Path: GET /sales/{saleId}/products
     """
     # 构建请求 URL
@@ -54,7 +52,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.get(
-            url, params=query_params, headers=headers
+        url, params=query_params, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

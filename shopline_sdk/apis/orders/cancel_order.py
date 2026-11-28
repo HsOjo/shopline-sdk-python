@@ -1,7 +1,6 @@
 from typing import Any, Dict, List, Optional, Union
-
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
 from typing_extensions import Literal
 
 # 导入异常类
@@ -29,7 +28,6 @@ class RevertMemberPointsSchema(BaseModel):
     """determine revert member points or not, default do not revert
       是否回補點數，預設不回補"""
 
-
 class Body(BaseModel):
     """请求体模型"""
     cancelled_reason: Optional[CancelledReasonSchema] = None
@@ -43,31 +41,29 @@ class Body(BaseModel):
     """where to cancel the order, the default is customer
       從哪裡取消訂單，預設是 customer"""
     refund_order: Optional[bool] = None
-    """Do you want to refund the order? 
+    """Do you want to refund the order?
       是否要退款此筆訂單
       -
       *Default:true"""
     mail_notify: Optional[bool] = None
-    """Do you want to notify the customer via email when the order is cancelled? 
+    """Do you want to notify the customer via email when the order is cancelled?
       此筆訂單取消之後是否要通知顧客？
       -
       *Default:true"""
-
 
 class Response(BaseModel):
     """响应体模型"""
     order_items_stock_tag: Optional[List[Dict[str, Any]]] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, orderId: str, body: Optional[Body] = None
+    session: aiohttp.ClientSession, orderId: str, body: Optional[Body] = None
 ) -> Response:
     """
     Cancel Order
-    
+
     To cancel order
     取消訂單
-    
+
     Path: PATCH /orders/{orderId}/cancel
     """
     # 构建请求 URL
@@ -81,7 +77,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.patch(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

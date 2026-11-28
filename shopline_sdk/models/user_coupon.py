@@ -1,8 +1,9 @@
 """Shopline API 数据模型 - UserCoupon"""
 
-from typing import Optional
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
 
 class UserCoupon(BaseModel):

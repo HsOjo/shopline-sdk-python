@@ -1,10 +1,11 @@
-from typing import List, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.order import Order
 from shopline_sdk.models.server_error import ServerError
@@ -15,7 +16,6 @@ class OrderItemsItemSchema(BaseModel):
     """Item model for order_items"""
     id: str
     quantity: float
-
 
 class Body(BaseModel):
     """请求体模型"""
@@ -33,16 +33,15 @@ class Body(BaseModel):
     """Do you want to notify the customer that the parent order already split by email?
        是否發送拆單成立通知（原訂單）給顧客"""
 
-
 async def call(
-        session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
+    session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
 ) -> Order:
     """
     Split Order
-    
+
     To split an order with open API
     透過 open API 進行拆單
-    
+
     Path: POST /orders/{id}/split
     """
     # 构建请求 URL
@@ -56,7 +55,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.post(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

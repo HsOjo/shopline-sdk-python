@@ -1,18 +1,17 @@
-from typing import List, Optional, Union
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ValidationError, Field
 from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.customer import Customer
 from shopline_sdk.models.paginatable import Paginatable
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.unauthorized_error import UnauthorizedError
 from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityError
-
 
 class Params(BaseModel):
     """查询参数模型"""
@@ -44,9 +43,9 @@ class Params(BaseModel):
     previous_id: Optional[str] = None
     """Customer id before the first record of the target records as pagination cursor
        目標資料的第一個顧客的前一個顧客ID，同作分頁標記。
-       * If "previous_id" is provided, this operation will ignore "page" param. 
+       * If "previous_id" is provided, this operation will ignore "page" param.
        * 如果使用param "previous_id"，這次操作會忽略param "page" """
-    include_fields: Optional[List[Union[Literal['metafields'], str]]] = Field(default=None, alias="include_fields[]")
+    include_fields: Optional[List[Union[Literal['metafields', 'line_subscription', 'facebook_subscription', 'whatsapp_subscription'], str]]] = Field(default=None, alias="include_fields[]")
     """Provide additional attributes in the response
       結果添加哪些參數"""
     fields: Optional[List[str]] = Field(default=None, alias="fields[]")
@@ -60,22 +59,20 @@ class Params(BaseModel):
        要避免衝突的話，請輸入所有也包括在include_fields[]內的項目
        否則那些項目將不能被顯示"""
 
-
 class Response(BaseModel):
     """响应体模型"""
     items: Optional[List[Customer]] = None
     pagination: Optional[Paginatable] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, params: Optional[Params] = None
+    session: aiohttp.ClientSession, params: Optional[Params] = None
 ) -> Response:
     """
     Get Customers
-    
+
     To get detailed information of couple customers sorted by time
     利用時間範圍選取與排序獲取數筆顧客資料
-    
+
     Path: GET /customers
     """
     # 构建请求 URL
@@ -94,7 +91,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.get(
-            url, params=query_params, headers=headers
+        url, params=query_params, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

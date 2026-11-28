@@ -1,12 +1,25 @@
 """Shopline API 数据模型 - UsersSetting"""
 
 from typing import Any, Dict, List, Optional, Union
-
-from pydantic import BaseModel
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .member_point_rule import MemberPointRule
-from .user_credit_rule import UserCreditRule
+if TYPE_CHECKING:
+    from .customer import Customer
+    from .member_point import MemberPoint
+    from .member_point_rule import MemberPointRule
+    from .user_coupon import UserCoupon
+    from .user_coupon_rule import UserCouponRule
+    from .user_credit_rule import UserCreditRule
+    from .status import status
+
+
+
+class Audience_TypeConfig(BaseModel):
+    """Configuration model for audience_type"""
+    birthday_gift: Optional[str] = None
+    """The birthday gift audience type 生日禮發送對象類型"""
 
 
 class Line_LoginConfig(BaseModel):
@@ -58,20 +71,24 @@ class Sms_VerificationConfig(BaseModel):
     supported_countries: Optional[List[str]] = None
     """mobile_phone support countries"""
 
-
 class UsersSetting(BaseModel):
     birthday_format: Optional[Union[Literal['YYYY/MM/DD', 'YYYY/MM', 'MM/DD'], str]] = None
     """The birthday format of the user (default: "YYYY/MM/DD")  會員生日格式（預設："YYYY/MM/DD"）"""
     send_birthday_credit_period: Optional[Union[Literal['monthly', 'daily'], str]] = None
     """The birthday credit sending setting of the user (default: "daily")  會員生日點數發送時間（預設："daily"為當日, "monthly"為當月一號）"""
+    birthday_gift_schedule_type: Optional[str] = None
+    """The birthday gift sending schedule type 生日禮發送排程類型"""
+    audience_type: Optional[Audience_TypeConfig] = None
+    """Audience type settings keyed by feature 各功能的發送對象設定"""
     line_login: Optional[Line_LoginConfig] = None
     facebook_login: Optional[Facebook_LoginConfig] = None
     enable_facebook_comment: Optional[Enable_Facebook_CommentConfig] = None
     membership_promo_banner: Optional[Membership_Promo_BannerConfig] = None
     pos_apply_credit: Optional[bool] = None
     pos_apply_member_point: Optional[bool] = None
-    user_credit_rules: Optional[List[UserCreditRule]] = None
-    member_point_rules: Optional[List[MemberPointRule]] = None
+    user_credit_rules: "Optional[List[UserCreditRule]]" = None
+    user_coupon_rules: "Optional[List[UserCouponRule]]" = None
+    member_point_rules: "Optional[List[MemberPointRule]]" = None
     minimum_age_limit: Optional[str] = None
     """The minimum age required for customers to shop at the online store 在網店購物的年齡下限  minimum: "13"  最小: "13"  maximum: "130"  最大: "130" """
     enable_member_point: Optional[bool] = None

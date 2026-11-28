@@ -1,13 +1,14 @@
-from typing import Any, Dict, Optional, Union
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
 from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.affiliate_campaign import AffiliateCampaign
+from shopline_sdk.models.campaign_product import CampaignProduct
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityError
 
@@ -15,13 +16,8 @@ from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityEr
 class CampaignProductsSchema(BaseModel):
     """Model for campaign_products"""
     product_id: Optional[str] = None
-    """Product ID
-      商品ID"""
     affiliate_percentage: Optional[float] = None
-    """Affiliate percentage
-      分潤百分比"""
     affiliate_amount: Optional[Dict[str, Any]] = None
-
 
 class Body(BaseModel):
     """请求体模型"""
@@ -31,9 +27,9 @@ class Body(BaseModel):
     reward_type: Optional[str] = None
     """Reward type
       訂單回饋類型"""
-    promotion_id: Optional[str] = None
-    """Promotion Id
-      套用優惠折扣 ID"""
+    promotion_ids: Optional[List[str]] = None
+    """Promotion Ids
+      套用優惠折扣 ID 列表"""
     code: str
     """Affiliate code
       推薦代碼"""
@@ -69,16 +65,15 @@ class Body(BaseModel):
       門檻金額 (for order level)"""
     campaign_products: Optional[CampaignProductsSchema] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, body: Optional[Body] = None
+    session: aiohttp.ClientSession, body: Optional[Body] = None
 ) -> AffiliateCampaign:
     """
     Create Affiliate Campaign
-    
+
     To create affiliate campaign.
     建立推薦活動。
-    
+
     Path: POST /affiliate_campaigns
     """
     # 构建请求 URL
@@ -92,7 +87,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.post(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

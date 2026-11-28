@@ -1,17 +1,25 @@
 """Shopline API 数据模型 - AffiliateCampaignOrder"""
 
 from typing import Any, Dict, List, Optional, Union
-
-from pydantic import BaseModel
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .money import Money
-from .order_campaign_item import OrderCampaignItem
-from .order_delivery import OrderDelivery
-from .order_item import OrderItem
-from .order_payment import OrderPayment
-from .order_promotion_item import OrderPromotionItem
-from .utm_data import UtmData
+if TYPE_CHECKING:
+    from .affiliate_campaign import AffiliateCampaign
+    from .channel import Channel
+    from .customer import Customer
+    from .money import Money
+    from .order import Order
+    from .order_campaign_item import OrderCampaignItem
+    from .order_delivery import OrderDelivery
+    from .order_item import OrderItem
+    from .order_payment import OrderPayment
+    from .order_promotion_item import OrderPromotionItem
+    from .payment import Payment
+    from .promotion import Promotion
+    from .utm_data import UtmData
+    from .status import status
 
 
 class AffiliateCampaignOrder(BaseModel):
@@ -29,25 +37,25 @@ class AffiliateCampaignOrder(BaseModel):
     """是否為訪客結帳"""
     order_remarks: Optional[str] = None
     """Order Remarks 訂單備註"""
-    order_payment: Optional[OrderPayment] = None
+    order_payment: "Optional[OrderPayment]" = None
     customer_id: Optional[str] = None
     """Customer ID 顧客ID"""
     customer_name: Optional[str] = None
     """Customer Name 顧客名稱"""
     customer_email: Optional[str] = None
     """Customer Email 顧客 Email"""
-    order_delivery: Optional[OrderDelivery] = None
-    subtotal: Optional[Money] = None
-    order_discount: Optional[Money] = None
-    user_credit: Optional[Money] = None
-    total_tax_fee: Optional[Money] = None
-    total: Optional[Money] = None
+    order_delivery: "Optional[OrderDelivery]" = None
+    subtotal: "Optional[Money]" = None
+    order_discount: "Optional[Money]" = None
+    user_credit: "Optional[Money]" = None
+    total_tax_fee: "Optional[Money]" = None
+    total: "Optional[Money]" = None
     order_points: Optional[int] = None
     """Points used 會員點數使用"""
-    order_points_to_cash: Optional[Money] = None
-    subtotal_items: Optional[List[OrderItem]] = None
-    promotion_items: Optional[List[OrderPromotionItem]] = None
-    custom_discount_items: Optional[List[OrderItem]] = None
+    order_points_to_cash: "Optional[Money]" = None
+    subtotal_items: "Optional[List[OrderItem]]" = None
+    promotion_items: "Optional[List[OrderPromotionItem]]" = None
+    custom_discount_items: "Optional[List[OrderItem]]" = None
     ref_order_id: Optional[str] = None
     """For third party custom order id 可供儲存第三方訂單ID"""
     ref_customer_id: Optional[str] = None
@@ -64,12 +72,11 @@ class AffiliateCampaignOrder(BaseModel):
     """Order Updated Time 訂單更新時間 *UTC Time"""
     created_at: Optional[str] = None
     """Order Created Time 訂單創造日期 *UTC Time"""
-    utm_data: Optional[UtmData] = None
-    created_by: Optional[
-        Union[Literal['openapi', 'admin', 'shop', 'shop_crm', 'pos', 'sc', 'mc', 'import'], str]] = None
+    utm_data: "Optional[UtmData]" = None
+    created_by: Optional[Union[Literal['openapi', 'admin', 'shop', 'shop_crm', 'pos', 'sc', 'mc', 'import'], str]] = None
     """Channel that created the order 建立訂單的渠道"""
-    affiliate_campaign: Optional[OrderCampaignItem] = None
-    return_adjustment_amount: Optional[Money] = None
+    affiliate_campaign: "Optional[OrderCampaignItem]" = None
+    return_adjustment_amount: "Optional[Money]" = None
     inclusive_tax_info: Optional[Dict[str, Any]] = None
     """inclusive tax information 內含稅信息"""
     checkout_object_number: Optional[str] = None

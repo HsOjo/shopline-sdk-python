@@ -1,18 +1,17 @@
-from typing import Optional, Union
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
 from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.member_point import MemberPoint
 from shopline_sdk.models.not_found_error import NotFoundError
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.unauthorized_error import UnauthorizedError
 from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityError
-
 
 class Body(BaseModel):
     """请求体模型"""
@@ -49,16 +48,21 @@ class Body(BaseModel):
     performer_type: Optional[Union[Literal['User', 'Agent'], str]] = None
     """Performer Type
       操作者類型"""
-
+    expire_date: Optional[str] = None
+    """Expiry date of points (YYYY-MM-DD format, e.g. 2026-03-19).
+       Only available when feature member_points_expiry_enhancement is enabled.
+       - date string: expires at end of day in merchant timezone (23:59:59.999)
+       - null: never expires
+       - omitted: expiry calculated from global earn_from_order rule"""
 
 async def call(
-        session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
+    session: aiohttp.ClientSession, id: str, body: Body
 ) -> MemberPoint:
     """
     Update Customer Member Points
-    
+
     Using open API to update customer member points
-    
+
     Path: POST /customers/{id}/member_points
     """
     # 构建请求 URL
@@ -72,7 +76,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.post(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

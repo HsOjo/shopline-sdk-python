@@ -1,16 +1,25 @@
 """Shopline API 数据模型 - Product"""
 
 from typing import Any, Dict, List, Optional, Union
-
+from typing import TYPE_CHECKING
 from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .filter_tag import FilterTag
-from .media import Media
-from .money import Money
-from .product_price_tier import ProductPriceTier
-from .product_variation import ProductVariation
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .category import Category
+    from .filter_tag import FilterTag
+    from .media import Media
+    from .money import Money
+    from .payment import Payment
+    from .product_price_tier import ProductPriceTier
+    from .product_variation import ProductVariation
+    from .stock import Stock
+    from .supplier import Supplier
+    from .tax import Tax
+    from .translatable import Translatable
+    from .retail_status import retail_status
+    from .status import status
+
 
 
 class Flash_Price_SetsItem(BaseModel):
@@ -27,13 +36,14 @@ class Field_TitlesItem(BaseModel):
     """Item model for field_titles"""
     key: Optional[str] = None
     label: Optional[str] = None
-    name_translations: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None
+    selectorEnabled: Optional[bool] = None
 
 
 class Variant_OptionsItem(BaseModel):
     """Item model for variant_options"""
     id: Optional[str] = None
-    name_translations: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None
     type: Optional[Union[Literal['color', 'size', 'custom_1', 'custom_2', 'custom_3'], str]] = None
     media: Optional[Dict[str, Any]] = None
     index: Optional[int] = None
@@ -48,9 +58,9 @@ class Feed_CategoryConfig(BaseModel):
 
 class Feed_VariationsConfig(BaseModel):
     """Configuration model for feed_variations"""
-    color: Optional[Union[Dict[str, Any], str]] = None
+    color: Optional[Union[Union[Dict[str, Any], str], str]] = None
     """Color 產品資訊 - 顏色"""
-    size: Optional[Union[Dict[str, Any], str]] = None
+    size: Optional[Union[Union[Dict[str, Any], str], str]] = None
     """Size 產品資訊 - 尺寸"""
     material: Optional[str] = None
     """Material 產品資訊 - 材質"""
@@ -65,7 +75,6 @@ class Bundle_SetConfig(BaseModel):
     """Discount Value 金額折扣  When price_type is 'fixed_amount', example: 20 means price_sale $20  If discount_value is null, its value is taken from the price_sale  當組合售價類型是固定組合價時，20代表组合售價为 $20. 如果該值為空, 金額折扣值取自特價  When price_type is 'discount_percentage', example: 20 for 80% off; 70 for 30% off  當組合售價類型是折扣比例時，20代表八折; 70代表三折  When price_type is 'discount_amount', example: 20 means minus $20; 70 means minus $70  當組合售價類型是金額折扣時，20代表減$20; 70代表減$70"""
     bundle_set_products: Optional[Dict[str, Any]] = None
 
-
 class Product(BaseModel):
     id: Optional[str] = None
     """Product's ID 商品ID"""
@@ -73,26 +82,26 @@ class Product(BaseModel):
     """Product's status 商品狀態 - true: Published 上架  false: Unpublished 下架 "active": Published 上架 "draft": Unpublished 下架  "hidden": hidden 隱藏  Default: false"""
     retail_status: Optional[Union[Literal['active', 'draft'], str]] = None
     """POS product's status POS商品狀態 -  "active": Published 上架  "draft": Unpublished 下架   Default: active"""
-    title_translations: Optional[Translatable] = None
-    summary_translations: Optional[Translatable] = None
-    price: Optional[Money] = None
-    price_sale: Optional[Money] = None
-    lowest_price: Optional[Money] = None
-    lowest_price_sale: Optional[Money] = None
+    title_translations: "Optional[Translatable]" = None
+    summary_translations: "Optional[Translatable]" = None
+    price: "Optional[Money]" = None
+    price_sale: "Optional[Money]" = None
+    lowest_price: "Optional[Money]" = None
+    lowest_price_sale: "Optional[Money]" = None
     hide_price: Optional[bool] = None
     """Hide Price to customers 隱藏價格 - *Default: false"""
     same_price: Optional[bool] = None
     """Main Product and Variation Product share the same price (Including original price and member price)  規格商品是否皆同主商品價格，包含原價格與會員價  1. If same price is true, main product price is required and will be apply to all variation prices  2. If same price is false, variation price is required and each variation can apply different prices."""
-    cost: Optional[Money] = None
-    member_price: Optional[Money] = None
-    retail_price: Optional[Money] = None
+    cost: "Optional[Money]" = None
+    member_price: "Optional[Money]" = None
+    retail_price: "Optional[Money]" = None
     flash_price_sets: Optional[List[Flash_Price_SetsItem]] = None
     """price for flash campaign 限時促銷價"""
     is_preorder: Optional[bool] = None
     """Pre-ordered or not 是否開放預購"""
     preorder_limit: Optional[int] = None
     """Pre-ordere Limit 預購上限"""
-    preorder_note_translations: Optional[Translatable] = None
+    preorder_note_translations: "Optional[Translatable]" = None
     """Pre-order Note Info 預購資訊"""
     weight: Optional[float] = None
     """Product's Weight (kg) 商品重量 (公斤)"""
@@ -102,9 +111,9 @@ class Product(BaseModel):
     """Product's Current total orderable quantity 商品目前可購買總數量 -  *If unlimited_quantity is true or out_of_stock_orderable is true  this field will return -1"""
     unlimited_quantity: Optional[bool] = None
     """Unlimited product quantity or not. 商品數量是否無限"""
-    medias: Optional[List[Media]] = None
+    medias: "Optional[List[Media]]" = None
     """Media Data 媒體(照片)資訊"""
-    detail_medias: Optional[List[Media]] = None
+    detail_medias: "Optional[List[Media]]" = None
     """Additional Product Photos 更多商品圖片 Maximum 20 images for a product. 最多 20 張圖片"""
     category_ids: Optional[List[str]] = None
     """Categories' IDs 商品所屬分類之ID"""
@@ -120,7 +129,7 @@ class Product(BaseModel):
     """Barcode type 商品條碼編號類別"""
     field_titles: Optional[List[Field_TitlesItem]] = None
     """Field Title Data 規格名稱"""
-    variations: Optional[List[ProductVariation]] = None
+    variations: "Optional[List[ProductVariation]]" = None
     """Product Variations Data 商品規格資訊"""
     variant_options: Optional[List[Variant_OptionsItem]] = None
     """Product Variations 商品規格 -  Maximum 3 types of variant option for a product, type allow (color, size, custom_1, custom_2, custom_3)  最多支援三種不同的 type, type 支援(color, size, custom_1, custom_2, custom_3)"""
@@ -130,11 +139,11 @@ class Product(BaseModel):
     """Category for different feed 廣告的分類"""
     feed_variations: Optional[Union[Feed_VariationsConfig, List[Feed_VariationsConfig]]] = None
     """Feed Variations 產品資訊 - 顏色、尺寸、材質"""
-    description_translations: Optional[Translatable] = None
-    """Product Description 商品描述"""
-    seo_title_translations: Optional[Translatable] = None
+    description_translations: "Optional[Translatable]" = None
+    """Product Description 商品描述  Content in each locale cannot exceed 100,000 characters.  各語系內容不能超過 100,000 個字元數。"""
+    seo_title_translations: "Optional[Translatable]" = None
     """Title of SEO SEO優化標題"""
-    seo_description_translations: Optional[Translatable] = None
+    seo_description_translations: "Optional[Translatable]" = None
     """Description of SEO SEO優化描述"""
     seo_keywords: Optional[str] = None
     """Keywords of SEO SEO關鍵字  *Keywords should be separated by commas (,) max length 160 characters.  關鍵字以逗號(,)分隔, 最長 160字"""
@@ -180,11 +189,11 @@ class Product(BaseModel):
     """product is exclude promotion which is discount on order 不適用全店折扣的優惠是否開啟"""
     taxable: Optional[bool] = None
     """taxable 是否收稅"""
-    labels: Optional[List[Translatable]] = None
+    labels: "Optional[List[Translatable]]" = None
     """product labels 標簽的商品促銷標簽文案"""
     locked_inventory_count: Optional[float] = None
     schedule_publish_at: Optional[str] = None
-    product_price_tiers: Optional[List[ProductPriceTier]] = None
+    product_price_tiers: "Optional[List[ProductPriceTier]]" = None
     """Product's price for member tier.   適用於指定會員分級的產品價格。"""
     metafields: Optional[Dict[str, Any]] = None
     """metafields only show if include_fields[]=metafields"""
@@ -196,7 +205,7 @@ class Product(BaseModel):
     """subscription_period_duration 定期購天數"""
     subscription_recurring_count_limit: Optional[int] = None
     """Subscription recurring count limit 定期購期數"""
-    filter_tags: Optional[List[FilterTag]] = None
+    filter_tags: "Optional[List[FilterTag]]" = None
     """filter_tags 自訂篩選條件"""
     bundle_set: Optional[Bundle_SetConfig] = None
     """bundle_set info 組合商品資訊  Only provided when include_fields contains 'bundle_set'  僅於include_fields傳入 'bundle_set' 時提供"""
@@ -212,3 +221,7 @@ class Product(BaseModel):
     """Specifies whether the item can be set as a customized product. 是否可以設為訂制商品  true: the product is custom product.  false: the product isn't custom product."""
     sold_out: Optional[bool] = None
     """Indicates whether the product is sold out.  商品是否售罄.  true: the product is sold out. 已售罄  false: the product is still available. 尚有庫存"""
+    cart_tag_id: Optional[str] = None
+    """Product Attribute ID 商品屬性設置 id  This field is unavailable when you get a product detail  取得商品詳細資訊時不提供"""
+    cart_tag: Optional[Dict[str, Any]] = None
+    """Product Attribute 商品屬性設置  This field is only available when you get a product detail  僅於取得商品詳細資訊時提供"""

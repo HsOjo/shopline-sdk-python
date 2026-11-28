@@ -1,17 +1,20 @@
 """Shopline API 数据模型 - CreateCustomerBody"""
 
-from typing import List, Optional, Union
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .order_delivery_address import OrderDeliveryAddress
+if TYPE_CHECKING:
+    from .customer import Customer
+    from .order import Order
+    from .order_delivery import OrderDelivery
+    from .order_delivery_address import OrderDeliveryAddress
 
 
 class CreateCustomerBody(BaseModel):
     """Payload for updating customer"""
     name: Optional[str] = None
-    """Customer Name 顧客姓名"""
     email: Optional[str] = None
     """Customer's Email 顧客電子郵件 - *Customers will receive a requirement to reset password by email after creation. 使用open api Create Customer之後顧客將會收到要求重新設定密碼之email"""
     mobile_phone: Optional[str] = None
@@ -29,7 +32,6 @@ class CreateCustomerBody(BaseModel):
     phone_country_code: Optional[str] = None
     """Customer Phone Country Code.<br />顧客電話國碼"""
     gender: Optional[Union[Literal['male', 'female', 'other'], str]] = None
-    """Customer Gender 顧客性別"""
     birthday: Optional[str] = None
     birth_year: Optional[int] = None
     """Customer's birth year 顧客出生年份 -  *Could not be used with the birthday parameter at the same time."""
@@ -45,7 +47,7 @@ class CreateCustomerBody(BaseModel):
     """Set as True for acceptance of email marketing news. 是否接受email優惠宣傳？"""
     is_subscribed_marketing_sms: Optional[bool] = None
     """Set as True for acceptance of sms marketing news. 是否接受sms優惠宣傳？"""
-    delivery_addresses: Optional[List[OrderDeliveryAddress]] = None
+    delivery_addresses: "Optional[List[OrderDeliveryAddress]]" = None
     """Customer's Delivery Address 顧客送貨地址 - *Maximum for 5 delivery address groups 最多五組"""
     is_allow_welcome_credit: Optional[bool] = None
     """Set as True for sending welcome credit. 是否發送入會購物金  *If welcome credit is enabled at admin panel, welcome credit and notification will be sent when creating customer. 若後台啟用入會購物金功能，建立顧客時會發送入會購物金與通知  Default: false"""
@@ -58,7 +60,6 @@ class CreateCustomerBody(BaseModel):
     registered_by_channel_id: Optional[str] = None
     """Registration source id 會員註冊來源的id"""
     memo: Optional[str] = None
-    """Customer memo 顧客備註"""
     tags: Optional[List[str]] = None
     """顧客標籤"""
     membership_tier_id: Optional[str] = None

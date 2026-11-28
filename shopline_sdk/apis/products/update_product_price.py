@@ -1,16 +1,17 @@
-from typing import Dict, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
+from shopline_sdk.models.bad_request_error import BadRequestError
 from shopline_sdk.models.not_found_error import NotFoundError
 from shopline_sdk.models.product import Product
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityError
-
 
 class Body(BaseModel):
     """请求体模型"""
@@ -18,9 +19,9 @@ class Body(BaseModel):
     """Price (Note: Cannot be set to null. Product with a price of 0 cannot be sold.)
        原價格 (備註：不能設定為null。價格為0的商品不能被售出)"""
     price_sale: Optional[float] = None
-    """Price on sale  (Note: Cannot be set to null. 
+    """Price on sale (Note: Cannot be set to null.
        Product with a price_sale of 0 will be sold at its original price.)
-      
+
       特價 (備註：不能設定為null。特價為0的商品會以原價售出）"""
     cost: Optional[float] = None
     """Cost (Note: Cannot be set to null)
@@ -31,20 +32,19 @@ class Body(BaseModel):
     retail_price: Optional[float] = None
     """Retail Price
       零售價"""
-    product_price_tiers: Optional[Dict[str, str]] = None
+    product_price_tiers: Optional[Dict[str, float]] = None
     """Membership tier's ID
       會員等級ID"""
 
-
 async def call(
-        session: aiohttp.ClientSession, productId: str, body: Body
+    session: aiohttp.ClientSession, productId: str, body: Body
 ) -> Product:
     """
     Update Product Price
-    
+
     To update product's price with open API
     透過open API 更新商品價格
-    
+
     Path: PUT /products/{productId}/update_price
     """
     # 构建请求 URL
@@ -58,7 +58,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.put(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

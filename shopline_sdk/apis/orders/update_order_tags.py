@@ -1,33 +1,31 @@
-from typing import List, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.not_found_error import NotFoundError
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.taggable import Taggable
 from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityError
 
-
 class Body(BaseModel):
     """请求体模型"""
-    tags: Optional[List[Taggable]] = None
-
+    tags: Optional[Taggable] = None
 
 class Response(BaseModel):
     """响应体模型"""
     tags: Optional[Taggable] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
+    session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
 ) -> Response:
     """
     Update order tags
-    
+
     To update order tags with order IDs.
      Each tag mush have at least 3 characters and at most 40 characters.
      Each order can have at most 10 order tags.
@@ -42,8 +40,8 @@ async def call(
      每一名店家最多只能有100個訂單標籤。
      若需更新的訂單標籤其中之一不符字完長度規範，更新不會成功及將回傳狀態碼422。 若需更新的訂單標籤超過10個時，又或需更新的訂單標籤加上店家已存在的訂單標籤數量超過100個時，
      更新將不會成功，且仍會回傳狀態碼200及當前訂單的有效訂單標籤。
-    
-    
+
+
     Path: PUT /orders/{id}/tags
     """
     # 构建请求 URL
@@ -57,7 +55,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.put(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

@@ -1,21 +1,24 @@
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
-from shopline_sdk.models.product import Product
+from shopline_sdk.models.product_variation import ProductVariation
 from shopline_sdk.models.update_product_variation_body import UpdateProductVariationBody as Body
 
-
 async def call(
-        session: aiohttp.ClientSession, product_id: str, id: str, body: Body
-) -> Product:
+    session: aiohttp.ClientSession, product_id: str, id: str, body: Optional[Body] = None
+) -> ProductVariation:
     """
     Update Product Variation
-    
+
     Update information of an existing product variation.
     針對現有規格商品做訊息更新
-    
+
     Path: PUT /products/{product_id}/variations/{id}
     """
     # 构建请求 URL
@@ -29,7 +32,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.put(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()
@@ -41,4 +44,4 @@ async def call(
         response_data = await response.json()
 
         # 验证并返回响应数据
-        return Product(**response_data)
+        return ProductVariation(**response_data)

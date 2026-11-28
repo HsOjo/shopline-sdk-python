@@ -1,9 +1,15 @@
 """Shopline API 数据模型 - OrderInvoice"""
 
-from typing import Optional, Union
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
+
+if TYPE_CHECKING:
+    from .invoice import Invoice
+    from .order import Order
+    from .tax import Tax
+    from .status import status
 
 
 class OrderInvoice(BaseModel):

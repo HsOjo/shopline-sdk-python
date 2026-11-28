@@ -1,23 +1,26 @@
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.category import Category
 from shopline_sdk.models.create_category_body import CreateCategoryBody as Body
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityError
 
-
 async def call(
-        session: aiohttp.ClientSession, body: Body
+    session: aiohttp.ClientSession, body: Optional[Body] = None
 ) -> Category:
     """
     Create Category
-    
+
     To create a new category with open API
     透過open API創造一個新的分類
-    
+
     Path: POST /categories
     """
     # 构建请求 URL
@@ -31,7 +34,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.post(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

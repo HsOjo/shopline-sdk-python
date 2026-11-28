@@ -1,10 +1,11 @@
-from typing import Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.bad_request_error import BadRequestError
 from shopline_sdk.models.domains_setting import DomainsSetting
@@ -28,24 +29,22 @@ class WebmastersSchema(BaseModel):
     google_merchant_id: Optional[str] = None
     """Google Merchant Center ID"""
 
-
 class Body(BaseModel):
     """请求体模型"""
     webmasters: WebmastersSchema
 
-
 async def call(
-        session: aiohttp.ClientSession, body: Body
+    session: aiohttp.ClientSession, body: Body
 ) -> DomainsSetting:
     """
     Update Domains Setting
-    
+
     To update domain verification settings
     including Google, Bing, Facebook, Pinterest, and Google Merchant Center
-    
+
     更新第三方網域工具設定，包括 Google、Bing、Facebook、Pinterest 和 Google Merchant Center
-    
-    
+
+
     Path: PUT /settings/domains
     """
     # 构建请求 URL
@@ -59,7 +58,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.put(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

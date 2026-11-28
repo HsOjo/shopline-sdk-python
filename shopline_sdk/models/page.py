@@ -1,13 +1,17 @@
 """Shopline API 数据模型 - Page"""
 
 from typing import Any, Dict, List, Optional, Union
-
-from pydantic import BaseModel
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .link import Link
-from .page_section_settings import PageSectionSettings
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .link import Link
+    from .page_section import PageSection
+    from .page_section_settings import PageSectionSettings
+    from .settings import Settings
+    from .translatable import Translatable
+    from .status import status
 
 
 class Page(BaseModel):
@@ -21,12 +25,12 @@ class Page(BaseModel):
     """Status of the Page 頁面狀態"""
     type: Optional[str] = None
     """Type of the Page 頁面類別"""
-    title_translations: Optional[Translatable] = None
-    content_translations: Optional[Translatable] = None
+    title_translations: "Optional[Translatable]" = None
+    content_translations: "Optional[Translatable]" = None
     key: Optional[Union[Literal['about', 'terms', 'policy', 'others'], str]] = None
     """Key of the page"""
-    seo_title_translations: Optional[Translatable] = None
-    seo_description_translations: Optional[Translatable] = None
+    seo_title_translations: "Optional[Translatable]" = None
+    seo_description_translations: "Optional[Translatable]" = None
     seo_keywords: Optional[str] = None
     """Key of the page"""
     open_outside_window: Optional[bool] = None
@@ -41,8 +45,8 @@ class Page(BaseModel):
     """Whether hidden product is visible in the page 頁面會否顯示已隱藏商品"""
     use_noindex_meta_tag: Optional[bool] = None
     """Whether the page is searchable on search engines 頁面會否被搜尋引擎搜尋到"""
-    link: Optional[Link] = None
-    sections: Optional[Dict[str, PageSectionSettings]] = None
+    link: "Optional[Link]" = None
+    sections: "Optional[Dict[str, PageSectionSettings]]" = None
     sections_order: Optional[List[str]] = None
     rows: Optional[List[Union[str, float, int, bool, List[Any], Dict[str, Any]]]] = None
     use_layout_engine_template: Optional[bool] = None

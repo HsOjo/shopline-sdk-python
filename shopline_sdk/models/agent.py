@@ -1,8 +1,13 @@
 """Shopline API 数据模型 - Agent"""
 
-from typing import Any, List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .staff import Staff
+    from .status import status
 
 
 class Agent(BaseModel):

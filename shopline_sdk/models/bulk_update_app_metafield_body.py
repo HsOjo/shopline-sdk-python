@@ -1,19 +1,18 @@
 """Shopline API 数据模型 - BulkUpdateAppMetafieldBody"""
 
-from typing import Any, Dict, Optional, Union
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
+
+if TYPE_CHECKING:
+    from .app_metafield_value import AppMetafieldValue
+    from .update_app_metafield_body import UpdateAppMetafieldBody
 
 
 class BulkUpdateAppMetafieldBody(BaseModel):
     """Payload for updating app metafield"""
     id: Optional[str] = None
-    """Metafield Value ID"""
     key: Optional[str] = None
-    """Key"""
-    field_type: Optional[Union[Literal[
-        'single_line_text_field', 'multi_line_text_field', 'number_integer', 'number_decimal', 'json', 'boolean', 'url'], str]] = None
-    """Data type of the metafield value  Type allows:  single_line_text_field - One line of string (max 50 characters)  multi_line_text_field - Multiple line of string (max 1000 characters)  number_integer - Integer  number_decimal - Decimal  json - String of JSON object (max 4000 characters)  boolean - Boolean  url - String of URL"""
+    field_type: Optional[Union[Literal['single_line_text_field', 'multi_line_text_field', 'number_integer', 'number_decimal', 'json', 'boolean', 'url'], str]] = None
     field_value: Optional[Union[str, float, bool, Dict[str, Any]]] = None
-    """Metafield value"""

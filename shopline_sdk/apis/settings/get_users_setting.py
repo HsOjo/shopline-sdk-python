@@ -1,33 +1,30 @@
-from typing import List, Optional, Union
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ValidationError, Field
 from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.users_setting import UsersSetting
 
-
 class Params(BaseModel):
     """查询参数模型"""
-    include_fields: Optional[List[Union[Literal['user_credit_rules', 'membership_tier_rules'], str]]] = Field(
-        default=None, alias="include_fields[]")
+    include_fields: Optional[List[Union[Literal['user_credit_rules', 'user_coupon_rules', 'member_point_rules', 'membership_tier_rules'], str]]] = Field(default=None, alias="include_fields[]")
     """Provide additional attributes in the response
       結果添加哪些參數"""
 
-
 async def call(
-        session: aiohttp.ClientSession, params: Optional[Params] = None
+    session: aiohttp.ClientSession, params: Optional[Params] = None
 ) -> UsersSetting:
     """
     Get Users Setting
-    
+
     To retrieve the setting of users
     獲取顧客設定
-    
+
     Path: GET /settings/users
     """
     # 构建请求 URL
@@ -46,7 +43,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.get(
-            url, params=query_params, headers=headers
+        url, params=query_params, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

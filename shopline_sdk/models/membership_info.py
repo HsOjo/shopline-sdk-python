@@ -1,11 +1,15 @@
 """Shopline API 数据模型 - MembershipInfo"""
 
-from typing import Any, Dict, List, Optional
-
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
 from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from .membership_tier_rule import MembershipTierRule
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .membership_tier import MembershipTier
+    from .membership_tier_rule import MembershipTierRule
+    from .translatable import Translatable
+
 
 
 class Membership_TierConfig(BaseModel):
@@ -14,7 +18,7 @@ class Membership_TierConfig(BaseModel):
     """Membership tier's ID 會員等級ID"""
     level: Optional[int] = None
     """Level of Current Membership Tier 等級高低"""
-    name_translations: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None
     merchant_id: Optional[str] = None
     """merchant ID"""
     exclusive_product_count: Optional[int] = None
@@ -23,7 +27,7 @@ class Membership_TierConfig(BaseModel):
     """Number of promotions in this membership tier  這個會員級別的優惠數目"""
     valid_period: Optional[Dict[str, Any]] = None
     """Valid period of this membership tier  這個會員級別的有效時段"""
-    membership_tier_rules: Optional[List[MembershipTierRule]] = None
+    membership_tier_rules: "Optional[List[MembershipTierRule]]" = None
     created_at: Optional[str] = None
     updated_at: Optional[str] = None
 
@@ -42,7 +46,6 @@ class Membership_Tier_GapConfig(BaseModel):
     """The amount of upgrading to next membership tier.<br /> 升等到下一會員等級所需之消費金額（Admin 設定的升級金額條件）  *若沒有下一級則回傳 null"""
     extend_total_spending: Optional[float] = None
     """The amount of extending in current membership tier.<br /> 續會目前會員等級所需之消費金額（Admin 設定的續會金額條件）  *若沒有設定則回傳 null"""
-
 
 class MembershipInfo(BaseModel):
     id: Optional[str] = None

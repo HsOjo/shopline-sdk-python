@@ -1,13 +1,15 @@
 """Shopline API 数据模型 - Webhooks"""
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .paginatable import Paginatable
-from .webhook import Webhook
+if TYPE_CHECKING:
+    from .paginatable import Paginatable
+    from .webhook import Webhook
 
 
 class Webhooks(BaseModel):
-    items: Optional[List[Webhook]] = None
-    pagination: Optional[Paginatable] = None
+    items: "Optional[List[Webhook]]" = None
+    pagination: "Optional[Paginatable]" = None

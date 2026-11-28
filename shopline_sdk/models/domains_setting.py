@@ -1,12 +1,14 @@
 """Shopline API 数据模型 - DomainsSetting"""
 
-from typing import Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .domains_setting_webmaster import DomainsSettingWebmaster
+if TYPE_CHECKING:
+    from .domains_setting_webmaster import DomainsSettingWebmaster
 
 
 class DomainsSetting(BaseModel):
-    webmasters: Optional[DomainsSettingWebmaster] = None
+    webmasters: "Optional[DomainsSettingWebmaster]" = None
     """Third Party Domain Tools   第三方網域工具"""

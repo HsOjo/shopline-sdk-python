@@ -1,8 +1,15 @@
 """Shopline API 数据模型 - CreateWishListItemBody"""
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .customer import Customer
+    from .product import Product
+    from .wish_list_item import WishListItem
+
 
 
 class Product_Set_DatasItem(BaseModel):
@@ -13,7 +20,6 @@ class Product_Set_DatasItem(BaseModel):
     """Child product's variation key 子商品規格key"""
     quantity: Optional[float] = None
     """Child product quantity 子商品數量"""
-
 
 class CreateWishListItemBody(BaseModel):
     """Payload for creating wish list item"""

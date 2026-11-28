@@ -1,15 +1,16 @@
 """Shopline API 数据模型 - BulkDeleteMetafieldBody"""
 
-from typing import Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .metafield_value import MetafieldValue
 
 
 class BulkDeleteMetafieldBody(BaseModel):
     """Payload for updating metafield"""
     id: Optional[str] = None
-    """Metafield Value ID"""
     namespace: Optional[str] = None
-    """Namespace"""
     key: Optional[str] = None
-    """Key"""

@@ -1,8 +1,9 @@
 """Shopline API 数据模型 - PosSetting"""
 
-from typing import Optional
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
 
 class PosSetting(BaseModel):
@@ -19,3 +20,4 @@ class PosSetting(BaseModel):
     enable_pos_inventory_count_password_required: Optional[bool] = None
     enable_pos_inventory_transfer_password_required: Optional[bool] = None
     enable_pos_settlement_password_required: Optional[bool] = None
+    enable_pos_customer_info_show_out_before_search: Optional[bool] = None

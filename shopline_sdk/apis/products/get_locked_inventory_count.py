@@ -1,11 +1,10 @@
-from typing import Any, List, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
-
 
 class Body(BaseModel):
     """请求体模型"""
@@ -14,21 +13,19 @@ class Body(BaseModel):
       商品ID
       (Max: 1000)"""
 
-
 class Response(BaseModel):
     """响应体模型"""
     items: Optional[List[Any]] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, body: Optional[Body] = None
+    session: aiohttp.ClientSession, body: Optional[Body] = None
 ) -> Response:
     """
     Get Locked Inventory Count
-    
+
     Get Locked Inventory Count
     取得直播保留庫存數字
-    
+
     Path: POST /products/locked_inventory_count
     """
     # 构建请求 URL
@@ -42,7 +39,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.post(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

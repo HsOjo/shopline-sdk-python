@@ -1,11 +1,13 @@
 """Shopline API 数据模型 - PromotionCondition"""
 
-from typing import List, Optional, Union
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .money import Money
+if TYPE_CHECKING:
+    from .money import Money
+    from .promotion import Promotion
 
 
 class PromotionCondition(BaseModel):
@@ -13,7 +15,7 @@ class PromotionCondition(BaseModel):
     """Promotion Condition ID 優惠活動條件ID"""
     min_item_count: Optional[int] = None
     """滿件數量"""
-    min_price: Optional[Money] = None
+    min_price: "Optional[Money]" = None
     """滿額"""
     type: Optional[Union[Literal['red', 'green'], str]] = None
     """A組(紅標)或B組(綠標) -  Applicable when discount_type is bundle_group"""

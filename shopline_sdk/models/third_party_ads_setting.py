@@ -1,8 +1,10 @@
 """Shopline API 数据模型 - ThirdPartyAdsSetting"""
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
 
 
 class Facebook_Domain_VerificationConfig(BaseModel):
@@ -29,7 +31,6 @@ class Adwords_DataConfig(BaseModel):
     """Configuration model for adwords_data"""
     adwords_enabled: Optional[str] = None
     credit_orders: Optional[List[Dict[str, Any]]] = None
-
 
 class ThirdPartyAdsSetting(BaseModel):
     facebook_domain_verification: Optional[Facebook_Domain_VerificationConfig] = None

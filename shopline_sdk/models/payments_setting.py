@@ -1,8 +1,14 @@
 """Shopline API 数据模型 - PaymentsSetting"""
 
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .link import Link
+    from .payment import Payment
+
 
 
 class Deep_LinkConfig(BaseModel):
@@ -11,7 +17,6 @@ class Deep_LinkConfig(BaseModel):
     """ios 平台的深層連結跳轉設定"""
     android: Optional[Dict[str, Any]] = None
     """android 平台的深層連結跳轉設定"""
-
 
 class PaymentsSetting(BaseModel):
     deep_link: Optional[Deep_LinkConfig] = None

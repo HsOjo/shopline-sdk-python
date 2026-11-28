@@ -1,40 +1,27 @@
-from typing import List, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
 
-
-class ItemsItemSchema(BaseModel):
-    """Item model for items"""
-    id: Optional[str] = None
-    """Metafield Value ID"""
-    namespace: Optional[str] = None
-    """Namespace"""
-    key: Optional[str] = None
-    """Key"""
-
-
 class Body(BaseModel):
     """请求体模型"""
-    items: Optional[List[ItemsItemSchema]] = None
-
+    items: Optional[List[Any]] = None
 
 class Response(BaseModel):
     """响应体模型"""
     result: Optional[str] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, body: Optional[Body] = None
+    session: aiohttp.ClientSession, body: Optional[Body] = None
 ) -> Response:
     """
     bulk delete metafield
-    
+
     bulk delete information of metafield attached to current merchant
-    
+
     Path: DELETE /merchants/current/metafields/bulk
     """
     # 构建请求 URL
@@ -48,7 +35,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.delete(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

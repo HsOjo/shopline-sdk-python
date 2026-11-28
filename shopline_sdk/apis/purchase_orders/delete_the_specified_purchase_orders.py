@@ -1,28 +1,27 @@
-from typing import Any, Dict, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.server_error import ServerError
-
 
 class Params(BaseModel):
     """查询参数模型"""
     ids: Optional[str] = Field(default=None, alias="ids[]")
 
-
 async def call(
-        session: aiohttp.ClientSession, params: Optional[Params] = None
+    session: aiohttp.ClientSession, params: Optional[Params] = None
 ) -> Dict[str, Any]:
     """
     Delete the specified purchase orders
-    
+
     Delete the specified purchase orders
     批量刪除進貨單
-    
+
     Path: PUT /pos/purchase_orders/bulk_delete
     """
     # 构建请求 URL
@@ -41,7 +40,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.put(
-            url, params=query_params, headers=headers
+        url, params=query_params, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

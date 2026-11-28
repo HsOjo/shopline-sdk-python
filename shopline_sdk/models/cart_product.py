@@ -1,18 +1,26 @@
 """Shopline API 数据模型 - CartProduct"""
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .cart import Cart
+    from .channel import Channel
+    from .money import Money
+    from .payment import Payment
+    from .product import Product
+    from .stock import Stock
+    from .translatable import Translatable
 
-from .money import Money
-from .translatable import Translatable
 
 
 class Field_TitlesItem(BaseModel):
     """Item model for field_titles"""
     key: Optional[str] = None
     label: Optional[str] = None
-    name_translations: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None
 
 
 class Flash_Price_SetsItem(BaseModel):
@@ -20,17 +28,16 @@ class Flash_Price_SetsItem(BaseModel):
     start_at: Optional[str] = None
     end_at: Optional[str] = None
 
-
 class CartProduct(BaseModel):
     id: Optional[str] = None
     """Product ID 商品 ID"""
-    title_translations: Optional[Translatable] = None
+    title_translations: "Optional[Translatable]" = None
     """Product Name 商品名稱"""
     type: Optional[str] = None
     """Product Type 商品類型"""
     same_price: Optional[bool] = None
     """Main Product and Variation Product share the same price (Including original price and member price)  規格商品是否皆同主商品價格，包含原價格與會員價"""
-    price: Optional[Money] = None
+    price: "Optional[Money]" = None
     """Price 商品原價格"""
     is_preorder: Optional[bool] = None
     """Pre-ordered or not 是否開放預購"""
@@ -58,7 +65,7 @@ class CartProduct(BaseModel):
     """The Cart Tag Configured For The Product 商品設定的溫層屬性"""
     unlimited_quantity: Optional[bool] = None
     """Unlimited product quantity or not 商品數量是否無限"""
-    lowest_member_price: Optional[Money] = None
+    lowest_member_price: "Optional[Money]" = None
     """Lowest Member Price 會員最低價格"""
     quantity: Optional[float] = None
     """Quantity 商品數量"""
@@ -66,9 +73,9 @@ class CartProduct(BaseModel):
     """Product Cover 商品封面"""
     child_products: Optional[List[Dict[str, Any]]] = None
     """Product Set Contained Child Products 組合商品之子商品"""
-    member_price: Optional[Money] = None
+    member_price: "Optional[Money]" = None
     """Member Price 會員價"""
-    price_sale: Optional[Money] = None
+    price_sale: "Optional[Money]" = None
     """Price on sale 特價"""
     total_orderable_quantity: Optional[float] = None
     """Product's Current total orderable quantity 商品目前可購買總數量 -  *If unlimited_quantity is true or out_of_stock_orderable is true  this field will return -1"""

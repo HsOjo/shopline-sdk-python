@@ -1,26 +1,30 @@
 """Shopline API 数据模型 - PurchaseOrder"""
 
-from typing import List, Optional, Union
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .agent import Agent
-from .channel import Channel
-from .money import Money
-from .purchase_order_item import PurchaseOrderItem
-from .supplier import Supplier
+if TYPE_CHECKING:
+    from .agent import Agent
+    from .channel import Channel
+    from .money import Money
+    from .order import Order
+    from .order_item import OrderItem
+    from .pos_channel import PosChannel
+    from .pos_warehouse import PosWarehouse
+    from .purchase_order_item import PurchaseOrderItem
+    from .supplier import Supplier
+    from .warehouse import Warehouse
+    from .status import status
+
 
 
 class Group_Purchase_OrdersItem(BaseModel):
     """Item model for group_purchase_orders"""
     id: Optional[str] = None
-    """Purchase Order ID 進貨單 ID"""
     purchase_number: Optional[str] = None
-    """PurchaseOrder Number 單號"""
     status: Optional[Union[Literal['pending', 'received', 'completed', 'cancelled', 'removed'], str]] = None
-    """Status 貨單狀態"""
-
 
 class PurchaseOrder(BaseModel):
     id: Optional[str] = None
@@ -33,16 +37,15 @@ class PurchaseOrder(BaseModel):
     """Custom Number 自訂單號"""
     status: Optional[Union[Literal['pending', 'received', 'completed', 'cancelled', 'removed'], str]] = None
     """Status 貨單狀態"""
-    arrival_status: Optional[
-        Union[Literal['pending_to_receive', 'partial', 'all_received', 'all_returned'], str]] = None
+    arrival_status: Optional[Union[Literal['pending_to_receive', 'partial', 'all_received', 'all_returned'], str]] = None
     """Arrival Status 到貨狀態"""
     scheduled_time: Optional[str] = None
     """Time scheduled to arrive at<br預定到貨日期"""
     actual_time: Optional[str] = None
     """Actual Time to arrive at 完成進貨日期"""
-    other_fee: Optional[Money] = None
-    total_amount: Optional[Money] = None
-    current_amount: Optional[Money] = None
+    other_fee: "Optional[Money]" = None
+    total_amount: "Optional[Money]" = None
+    current_amount: "Optional[Money]" = None
     total_quantity: Optional[int] = None
     """Total Quantity 進貨數量"""
     current_quantity: Optional[int] = None
@@ -53,11 +56,12 @@ class PurchaseOrder(BaseModel):
     """Child ID 子進貨單 ID"""
     group_id: Optional[str] = None
     """Group ID 進貨單群組 ID"""
-    items: Optional[List[List[PurchaseOrderItem]]] = None
-    issuer: Optional[Agent] = None
-    executor: Optional[Agent] = None
-    channel: Optional[Channel] = None
-    supplier: Optional[Supplier] = None
+    items: "Optional[List[List[PurchaseOrderItem]]]" = None
+    issuer: "Optional[Agent]" = None
+    executor: "Optional[Agent]" = None
+    channel: "Optional[PosChannel]" = None
+    warehouse: "Optional[PosWarehouse]" = None
+    supplier: "Optional[Supplier]" = None
     has_removed_items: Optional[bool] = None
     """Has Removed Items 有商品被移除的進貨單項目"""
     group_purchase_orders: Optional[List[Group_Purchase_OrdersItem]] = None

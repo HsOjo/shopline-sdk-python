@@ -1,15 +1,15 @@
-from typing import List, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.category import Category
 from shopline_sdk.models.not_found_error import NotFoundError
 from shopline_sdk.models.server_error import ServerError
-
 
 class Params(BaseModel):
     """查询参数模型"""
@@ -20,16 +20,15 @@ class Params(BaseModel):
     """Could exclude certain parameters in the response
       結果要排除哪些參數"""
 
-
 async def call(
-        session: aiohttp.ClientSession, id: str, params: Optional[Params] = None
+    session: aiohttp.ClientSession, id: str, params: Optional[Params] = None
 ) -> Category:
     """
     Get Category
-    
+
     To get detailed information of couple categories sorted by time
     獲取分類資料
-    
+
     Path: GET /categories/{id}
     """
     # 构建请求 URL
@@ -48,7 +47,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.get(
-            url, params=query_params, headers=headers
+        url, params=query_params, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

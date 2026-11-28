@@ -1,27 +1,25 @@
-from typing import Any, Dict, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
-
 
 class Body(BaseModel):
     """请求体模型"""
     customer_id: str
     locale: Optional[str] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, coupon_code: str, body: Optional[Body] = None
+    session: aiohttp.ClientSession, coupon_code: str, body: Optional[Body] = None
 ) -> Dict[str, Any]:
     """
     Claim User Coupon
-    
+
     To claim user coupon
     領取優惠券
-    
+
     Path: POST /user_coupons/{coupon_code}/claim
     """
     # 构建请求 URL
@@ -35,7 +33,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.post(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

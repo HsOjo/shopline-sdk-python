@@ -1,11 +1,14 @@
 """Shopline API 数据模型 - OrderDelivery"""
 
-from typing import Optional, Union
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .order import Order
+    from .translatable import Translatable
+    from .status import status
 
 
 class OrderDelivery(BaseModel):
@@ -15,14 +18,12 @@ class OrderDelivery(BaseModel):
     """Delivery Option ID 送貨方式ID"""
     platform: Optional[str] = None
     """Delivery platform 送貨方式類別"""
-    status: Optional[
-        Union[Literal['pending', 'shipping', 'shipped', 'arrived', 'collected', 'returned', 'returning'], str]] = None
+    status: Optional[Union[Literal['pending', 'shipping', 'shipped', 'arrived', 'collected', 'returned', 'returning'], str]] = None
     """Delivery Status 送貨狀態   Status allows:  pending 備貨中  shipping 發貨中  shipped 已發貨  arrived 已到達  collected 已取貨  returned 已退貨  * returning 退貨中"""
-    delivery_status: Optional[Union[Literal[
-        'arrived', 'collected', 'expired', 'failed', 'pending', 'request_accepted', 'request_authorized', 'request_submitted', 'returned', 'returning', 'returning_store_closed', 'shipped', 'store_closed'], str]] = None
+    delivery_status: Optional[Union[Literal['arrived', 'collected', 'expired', 'failed', 'pending', 'request_accepted', 'request_authorized', 'request_submitted', 'returned', 'returning', 'returning_store_closed', 'shipped', 'store_closed'], str]] = None
     """Logistic Service Order Status 配送狀態   Status allows:  arrived 已到達  collected 已取貨  expired 已過出貨期限  failed 失敗  pending 未執行  request_accepted 可供出貨  request_authorized 待處理  request_submitted 處理中  returned 已退貨  returning 退貨中  returning_store_closed 退貨門市關轉  shipped 已出貨  * store_closed 門市關閉"""
-    name_translations: Optional[Translatable] = None
-    total: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None
+    total: "Optional[Translatable]" = None
     shipped_at: Optional[str] = None
     """Shipped Time 已送貨時間 (UTC +0)"""
     arrived_at: Optional[str] = None

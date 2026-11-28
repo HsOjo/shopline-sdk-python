@@ -1,18 +1,22 @@
 """Shopline API 数据模型 - OrderPromotionItem"""
 
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .money import Money
+if TYPE_CHECKING:
+    from .money import Money
+    from .order import Order
+    from .promotion import Promotion
 
 
 class OrderPromotionItem(BaseModel):
     id: Optional[str] = None
     """Order item's ID (ID of an order item's collection, including item_type, item_id..and so on)  系統自行創建訂單折扣ID"""
     discountable_amount: Optional[Any] = None
-    discounted_amount: Optional[Money] = None
-    subtotal_after: Optional[Money] = None
+    discounted_amount: "Optional[Money]" = None
+    subtotal_after: "Optional[Money]" = None
     promotion_data: Optional[Dict[str, Any]] = None
     """Promotion Data 促銷資訊"""
     coupon_code: Optional[str] = None

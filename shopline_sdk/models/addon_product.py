@@ -1,20 +1,27 @@
 """Shopline API 数据模型 - AddonProduct"""
 
 from typing import Any, Dict, List, Optional, Union
-
-from pydantic import BaseModel
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .media import Media
-from .money import Money
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .media import Media
+    from .money import Money
+    from .product import Product
+    from .promotion import Promotion
+    from .stock import Stock
+    from .tax import Tax
+    from .translatable import Translatable
+    from .status import status
+
 
 
 class PromotionsItem(BaseModel):
     """Item model for promotions"""
     id: Optional[str] = None
     """Promotion ID 優惠活動ID"""
-    discounted_price: Optional[Money] = None
+    discounted_price: "Optional[Money]" = None
     start_at: Optional[str] = None
     """Promotion start time 活動開始時間"""
     end_at: Optional[str] = None
@@ -22,13 +29,12 @@ class PromotionsItem(BaseModel):
     conditions: Optional[List[Dict[str, Any]]] = None
     """本階層活動生效條件"""
 
-
 class AddonProduct(BaseModel):
     id: Optional[str] = None
     """Add-on Product‘s ID 加購品ID"""
     status: Optional[Union[Literal['active', 'draft'], str]] = None
     """Add-on Product's Status 加購品狀態 - Status: active上架 draft 下架"""
-    title_translations: Optional[Translatable] = None
+    title_translations: "Optional[Translatable]" = None
     price: Optional[float] = None
     """Addon Product Price 加購品價格"""
     weight: Optional[float] = None
@@ -37,7 +43,7 @@ class AddonProduct(BaseModel):
     """Current Quantity 加購品目前庫存"""
     unlimited_quantity: Optional[bool] = None
     """Unlimited quantity or not. 加購品數量是否無限  -  true: unlimited quantity  false: limited quantity"""
-    medias: Optional[Media] = None
+    medias: "Optional[Media]" = None
     sku: Optional[str] = None
     """Stock Keeping Unit 加購品貨號"""
     tax_type: Optional[str] = None

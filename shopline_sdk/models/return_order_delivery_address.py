@@ -1,8 +1,16 @@
 """Shopline API 数据模型 - ReturnOrderDeliveryAddress"""
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .order import Order
+    from .order_delivery import OrderDelivery
+    from .order_delivery_address import OrderDeliveryAddress
+    from .return_order import ReturnOrder
+    from .return_order_delivery import ReturnOrderDelivery
 
 
 class ReturnOrderDeliveryAddress(BaseModel):

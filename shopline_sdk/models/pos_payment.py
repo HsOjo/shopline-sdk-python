@@ -1,18 +1,21 @@
 """Shopline API 数据模型 - PosPayment"""
 
-from typing import Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .money import Money
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .money import Money
+    from .payment import Payment
+    from .translatable import Translatable
 
 
 class PosPayment(BaseModel):
     id: Optional[str] = None
     """Payment Method ID 付款方式ID"""
-    instructions_translations: Optional[Translatable] = None
-    name_translations: Optional[Translatable] = None
+    instructions_translations: "Optional[Translatable]" = None
+    name_translations: "Optional[Translatable]" = None
     type: Optional[str] = None
     """Payment's Type 付款方式代碼"""
-    amount: Optional[Money] = None
+    amount: "Optional[Money]" = None

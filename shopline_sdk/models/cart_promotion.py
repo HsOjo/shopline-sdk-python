@@ -1,16 +1,20 @@
 """Shopline API 数据模型 - CartPromotion"""
 
-from typing import Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .cart import Cart
+    from .promotion import Promotion
+    from .translatable import Translatable
 
 
 class CartPromotion(BaseModel):
     id: Optional[str] = None
     """優惠 ID"""
-    title_translations: Optional[Translatable] = None
+    title_translations: "Optional[Translatable]" = None
     """Title Translations 優惠標題"""
     discount_type: Optional[str] = None
     """Discount Type 優惠類型"""

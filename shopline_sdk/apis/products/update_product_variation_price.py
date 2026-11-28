@@ -1,16 +1,17 @@
-from typing import Dict, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
+from shopline_sdk.models.bad_request_error import BadRequestError
 from shopline_sdk.models.not_found_error import NotFoundError
 from shopline_sdk.models.product_variation import ProductVariation
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityError
-
 
 class Body(BaseModel):
     """请求体模型"""
@@ -29,20 +30,19 @@ class Body(BaseModel):
     retail_price: Optional[float] = None
     """Retail Price
       零售價"""
-    product_price_tiers: Optional[Dict[str, str]] = None
+    product_price_tiers: Optional[Dict[str, float]] = None
     """Membership tier's ID
       會員等級ID"""
 
-
 async def call(
-        session: aiohttp.ClientSession, product_id: str, id: str, body: Optional[Body] = None
+    session: aiohttp.ClientSession, product_id: str, id: str, body: Optional[Body] = None
 ) -> ProductVariation:
     """
     Update Product Variation Price
-    
+
     To update product variation's price with open API
     透過open API 更新規格金額
-    
+
     Path: PUT /products/{product_id}/variations/{id}/update_price
     """
     # 构建请求 URL
@@ -56,7 +56,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.put(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

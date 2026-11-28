@@ -2,8 +2,7 @@
 Shopline SDK 异常类
 """
 
-from typing import Optional
-
+from typing import Any, Optional
 from pydantic import BaseModel
 
 
@@ -11,16 +10,16 @@ class ShoplineAPIError(Exception):
     """Shopline API 错误异常"""
 
     def __init__(
-            self,
-            code: str = None,
-            message: str = None,
-            status_code: int = 500,
-            error: Optional[BaseModel] = None,
-            **extra
+        self,
+        code: str = None,
+        message: str = None,
+        status_code: int = 500,
+        error: Optional[BaseModel] = None,
+        **extra
     ):
         """
         初始化 Shopline API 错误
-        
+
         Args:
             code: 错误代码
             message: 错误消息

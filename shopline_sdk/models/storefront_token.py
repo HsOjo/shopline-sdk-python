@@ -1,10 +1,13 @@
 """Shopline API 数据模型 - StorefrontToken"""
 
-from typing import Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .storefront_token_merchant import StorefrontTokenMerchant
+if TYPE_CHECKING:
+    from .merchant import Merchant
+    from .storefront_token_merchant import StorefrontTokenMerchant
 
 
 class StorefrontToken(BaseModel):
@@ -17,8 +20,8 @@ class StorefrontToken(BaseModel):
     """ID of the staff that created this token 創建這令牌的staff ID"""
     application_id: Optional[str] = None
     """ID of the application that created this token 創建這令牌的程式"""
-    merchant: Optional[StorefrontTokenMerchant] = None
-    staff: Optional[StorefrontTokenMerchant] = None
+    merchant: "Optional[StorefrontTokenMerchant]" = None
+    staff: "Optional[StorefrontTokenMerchant]" = None
     backend_token: Optional[bool] = None
     """Indicate if it is a backend token for different setup such as ratelimit"""
     created_at: Optional[str] = None

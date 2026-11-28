@@ -1,16 +1,17 @@
-from typing import Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.forbidden_error import ForbiddenError
+from shopline_sdk.models.gift import Gift
 from shopline_sdk.models.not_found_error import NotFoundError
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityError
-
 
 class Body(BaseModel):
     """请求体模型"""
@@ -23,10 +24,9 @@ class Body(BaseModel):
       -
        true: replace the quantity with the number you provided
       取代原本數量
-      
+
        false: increase/decrease the quantity with the number you provided
       增加/減少數量"""
-
 
 class Response(BaseModel):
     """响应体模型"""
@@ -35,16 +35,15 @@ class Response(BaseModel):
     quantity: Optional[float] = None
     updated_at: Optional[str] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
+    session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
 ) -> Response:
     """
     Update Gift Quantity
-    
+
     To update quantity of gifts with open API
     透過open API 更新贈品數量
-    
+
     Path: PUT /gifts/{id}/update_quantity
     """
     # 构建请求 URL
@@ -58,7 +57,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.put(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

@@ -1,8 +1,15 @@
 """Shopline API 数据模型 - ProductReviewComment"""
 
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .customer import Customer
+    from .order import Order
+    from .product import Product
+    from .status import status
 
 
 class ProductReviewComment(BaseModel):

@@ -1,8 +1,14 @@
 """Shopline API 数据模型 - Staff"""
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .channel import Channel
+    from .merchant import Merchant
+
 
 
 class Owned_MerchantsItem(BaseModel):
@@ -31,7 +37,6 @@ class Employed_MerchantsItem(BaseModel):
     """Merchant country code"""
     custom_domain: Optional[str] = None
     """Merchant custom domain"""
-
 
 class Staff(BaseModel):
     id: Optional[str] = None

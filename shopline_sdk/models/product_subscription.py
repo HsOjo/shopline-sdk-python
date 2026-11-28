@@ -1,11 +1,16 @@
 """Shopline API 数据模型 - ProductSubscription"""
 
-from typing import Optional, Union
-
-from pydantic import BaseModel
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .customer import Customer
+    from .order import Order
+    from .product import Product
+    from .translatable import Translatable
+    from .status import status
 
 
 class ProductSubscription(BaseModel):
@@ -21,11 +26,13 @@ class ProductSubscription(BaseModel):
     """Next billing date 下次產單日期"""
     status: Optional[Union[Literal['active', 'inactive'], str]] = None
     """Status 狀態"""
+    customer_id: Optional[str] = None
+    """Customer's ID 顧客ID"""
     customer_name: Optional[str] = None
     """Customer's Name 顧客姓名"""
     customer_email: Optional[str] = None
     """Customer's Email 顧客Email"""
-    product_name: Optional[Translatable] = None
+    product_name: "Optional[Translatable]" = None
     initial_billing_at: Optional[str] = None
     """Initial billing date 最初產單日期 possibly null 可能為null"""
     created_at: Optional[str] = None

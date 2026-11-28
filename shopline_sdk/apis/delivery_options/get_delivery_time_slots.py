@@ -1,13 +1,13 @@
-from typing import List, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.delivery_time_slot import DeliveryTimeSlot
-
 
 class Params(BaseModel):
     """查询参数模型"""
@@ -18,21 +18,19 @@ class Params(BaseModel):
     """Ignore Availability
       是否忽略可用性"""
 
-
 class Response(BaseModel):
     """响应体模型"""
     items: Optional[List[DeliveryTimeSlot]] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, delivery_option_id: str, params: Optional[Params] = None
+    session: aiohttp.ClientSession, delivery_option_id: str, params: Optional[Params] = None
 ) -> Response:
     """
     Get Delivery Time Slots
-    
+
     To get all delivery time slots with open API
     透過open API獲取所有的送貨時段
-    
+
     Path: GET /delivery_options/{delivery_option_id}/delivery_time_slots
     """
     # 构建请求 URL
@@ -51,7 +49,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.get(
-            url, params=query_params, headers=headers
+        url, params=query_params, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

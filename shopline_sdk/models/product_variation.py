@@ -1,31 +1,35 @@
 """Shopline API 数据模型 - ProductVariation"""
 
 from typing import Any, Dict, List, Optional, Union
-
-from pydantic import BaseModel
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .media import Media
-from .money import Money
-from .translatable_array import TranslatableArray
+if TYPE_CHECKING:
+    from .media import Media
+    from .money import Money
+    from .product import Product
+    from .stock import Stock
+    from .translatable import Translatable
+    from .translatable_array import TranslatableArray
+
 
 
 class Feed_VariationsConfig(BaseModel):
     """Configuration model for feed_variations"""
-    color: Optional[Union[Dict[str, Any], str]] = None
-    size: Optional[Union[Dict[str, Any], str]] = None
+    color: Optional[Union[Union[Dict[str, Any], str], str]] = None
+    size: Optional[Union[Union[Dict[str, Any], str], str]] = None
     material: Optional[str] = None
-
 
 class ProductVariation(BaseModel):
     id: Optional[str] = None
     """Product Variation's ID 規格 ID"""
-    fields_translations: Optional[TranslatableArray] = None
-    price: Optional[Money] = None
-    price_sale: Optional[Money] = None
-    member_price: Optional[Money] = None
-    retail_price: Optional[Money] = None
-    cost: Optional[Money] = None
+    fields_translations: "Optional[TranslatableArray]" = None
+    price: "Optional[Money]" = None
+    price_sale: "Optional[Money]" = None
+    member_price: "Optional[Money]" = None
+    retail_price: "Optional[Money]" = None
+    cost: "Optional[Money]" = None
     quantity: Optional[float] = None
     """Product variation's current quantity 規格現有數量"""
     total_orderable_quantity: Optional[float] = None
@@ -34,7 +38,7 @@ class ProductVariation(BaseModel):
     """Whether the variation has unlimited quantity or not. 規格是否有無限數量 *Please check the main product's unlimited_quantity to see whether variation has unlimited quantity or not.  unlimited_quantity of variation will always shows null"""
     preorder_limit: Optional[int] = None
     """Pre-ordere Limit 預購上限"""
-    media: Optional[Media] = None
+    media: "Optional[Media]" = None
     sku: Optional[str] = None
     """Stock Keeping Unit 貨號"""
     location_id: Optional[str] = None

@@ -1,19 +1,25 @@
 """Shopline API 数据模型 - CartProductVariation"""
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .money import Money
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .cart import Cart
+    from .cart_product import CartProduct
+    from .money import Money
+    from .product import Product
+    from .product_variation import ProductVariation
+    from .translatable import Translatable
 
 
 class CartProductVariation(BaseModel):
     id: Optional[str] = None
     """Product Variation ID 商品規格 ID"""
-    fields_translations: Optional[Translatable] = None
+    fields_translations: "Optional[Translatable]" = None
     """Product Name 規格名稱"""
-    price: Optional[Money] = None
+    price: "Optional[Money]" = None
     """Price 商品原價格"""
     out_of_stock_orderable: Optional[float] = None
     """Product's Current total orderable quantity 商品目前可購買總數量 -  *If unlimited_quantity is true or out_of_stock_orderable is true  this field will return -1"""
@@ -29,7 +35,7 @@ class CartProductVariation(BaseModel):
     """Product's Current total orderable quantity 商品目前可購買總數量 -  *If unlimited_quantity is true or out_of_stock_orderable is true  this field will return -1"""
     media: Optional[Dict[str, Any]] = None
     """Product Cover 規格圖片"""
-    member_price: Optional[Money] = None
+    member_price: "Optional[Money]" = None
     """Member Price 會員價"""
-    price_sale: Optional[Money] = None
+    price_sale: "Optional[Money]" = None
     """Price on sale 特價"""

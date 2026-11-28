@@ -1,10 +1,14 @@
 """Shopline API 数据模型 - OrderDeliveryData"""
 
-from typing import Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .order import Order
+    from .order_delivery import OrderDelivery
+    from .translatable import Translatable
 
 
 class OrderDeliveryData(BaseModel):
@@ -13,7 +17,7 @@ class OrderDeliveryData(BaseModel):
     """Store Code 便利商店店號"""
     location_name: Optional[str] = None
     """Store Code 便利商店店號"""
-    name_translations: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None
     store_address: Optional[str] = None
     """Store Address 商店地址"""
     url: Optional[str] = None
@@ -24,4 +28,4 @@ class OrderDeliveryData(BaseModel):
     """Scheduled Delivery Date 預計貨到時間"""
     time_slot_key: Optional[str] = None
     """Scheduled Delivery Time Slot 送貨時段 ---  If delivery platform istcat 當送貨方式是黑貓時  1 = before 13:00 / 13:00 前 2 = 14:00 - 18:00  4 = any time slot / 任何時間"""
-    time_slot_translations: Optional[Translatable] = None
+    time_slot_translations: "Optional[Translatable]" = None

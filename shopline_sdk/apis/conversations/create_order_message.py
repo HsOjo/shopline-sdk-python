@@ -1,17 +1,16 @@
-from typing import Any, Dict, Optional, Union
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
 from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.not_found_error import NotFoundError
 from shopline_sdk.models.order_comment import OrderComment
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityError
-
 
 class Body(BaseModel):
     """请求体模型"""
@@ -22,7 +21,7 @@ class Body(BaseModel):
     """The id of the media
       該訂單通訊的媒體id"""
     is_private: Optional[bool] = None
-    """The type of the comment. 
+    """The type of the comment.
        If true, the message can only be viewed by the shop admin.
        If false, the message can also be viewed by the customer.
        訂單通訊的類型。若為true，則該訂單通訊只能被網店管理查看。
@@ -34,16 +33,15 @@ class Body(BaseModel):
     trackable_id: Optional[str] = None
     custom_data: Optional[Dict[str, Any]] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
+    session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
 ) -> OrderComment:
     """
     Create Order Message
-    
+
     To create an order reply
     創建訂單留言
-    
+
     Path: POST /orders/{id}/messages
     """
     # 构建请求 URL
@@ -57,7 +55,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.post(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

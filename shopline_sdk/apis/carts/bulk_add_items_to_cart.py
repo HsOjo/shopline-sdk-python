@@ -1,7 +1,7 @@
-from typing import Any, Dict, List, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
@@ -29,14 +29,12 @@ class ItemsItemSchema(BaseModel):
        自訂折扣/商品價格（當類型是自訂折扣/商品，請在此欄位填寫價格）"""
     item_data: Optional[Dict[str, Any]] = None
     """Data of the cart item
-      
-        購物車物品類型資料"""
 
+        購物車物品類型資料"""
 
 class Body(BaseModel):
     """请求体模型"""
     items: Optional[List[ItemsItemSchema]] = None
-
 
 class Response(BaseModel):
     """响应体模型"""
@@ -45,16 +43,15 @@ class Response(BaseModel):
     data: Optional[Dict[str, Any]] = None
     trace_id: Optional[str] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, id: str, body: Body
+    session: aiohttp.ClientSession, id: str, body: Body
 ) -> Response:
     """
     Bulk Add Items to Cart
-    
+
     Bulk add items to cart.
      購物車加入商品
-    
+
     Path: POST /carts/{id}/items
     """
     # 构建请求 URL
@@ -68,14 +65,14 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.post(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()
             # 默认错误处理
             raise ShoplineAPIError(
                 status_code=response.status,
-                **error_data
+                error=error_data
             )
         response_data = await response.json()
 

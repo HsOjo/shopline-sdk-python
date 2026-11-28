@@ -1,11 +1,14 @@
 """Shopline API 数据模型 - Channel"""
 
 from typing import Any, Dict, List, Optional, Union
-
-from pydantic import BaseModel
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .invoice import Invoice
+    from .translatable import Translatable
+
 
 
 class PhonesConfig(BaseModel):
@@ -28,10 +31,9 @@ class E_Invoice_SettingConfig(BaseModel):
     invoice_tradevan: Optional[Dict[str, Any]] = None
     """only show this object when invoice_type is tradevan"""
 
-
 class Channel(BaseModel):
     id: Optional[str] = None
-    name: Optional[Translatable] = None
+    name: "Optional[Translatable]" = None
     platform: Optional[Union[Literal['Shopee', 'shop_crm', 'online', 'pos', 'sc'], str]] = None
     """Shopee  shop_crm  online  pos  sc"""
     merchant_id: Optional[str] = None

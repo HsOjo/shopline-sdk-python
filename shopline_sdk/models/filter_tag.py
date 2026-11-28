@@ -1,13 +1,15 @@
 """Shopline API 数据模型 - FilterTag"""
 
-from typing import Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .translatable import Translatable
 
 
 class FilterTag(BaseModel):
     id: Optional[str] = None
     """Filter Tag's ID 自訂篩選條件 ID"""
-    name_translations: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None

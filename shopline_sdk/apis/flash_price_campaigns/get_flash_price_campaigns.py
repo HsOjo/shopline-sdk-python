@@ -1,14 +1,13 @@
-from typing import Optional, Union
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
 from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.flash_price_campaigns import FlashPriceCampaigns
-
 
 class Params(BaseModel):
     """查询参数模型"""
@@ -32,16 +31,15 @@ class Params(BaseModel):
     """Numbers of Orders per Page
       每頁顯示 n 筆資料"""
 
-
 async def call(
-        session: aiohttp.ClientSession, params: Optional[Params] = None
+    session: aiohttp.ClientSession, params: Optional[Params] = None
 ) -> FlashPriceCampaigns:
     """
     Get Flash Price Campaigns
-    
+
     To retrieve flash price campaign list
     獲取商品限時促銷價活動列表
-    
+
     Path: GET /flash_price_campaigns
     """
     # 构建请求 URL
@@ -60,7 +58,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.get(
-            url, params=query_params, headers=headers
+        url, params=query_params, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

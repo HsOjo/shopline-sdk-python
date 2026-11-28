@@ -1,10 +1,11 @@
-from typing import List, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.server_error import ServerError
 from shopline_sdk.models.unprocessable_entity_error import UnprocessableEntityError
@@ -22,28 +23,25 @@ class DataItemSchema(BaseModel):
     """Previous Product ID
       欲排序的後一個商品 ID"""
 
-
 class Body(BaseModel):
     """请求体模型"""
     data: Optional[List[DataItemSchema]] = None
     """Product ID, Ancestor, Descendant
       批量更新的商品 ID"""
 
-
 class Response(BaseModel):
     """响应体模型"""
     job_tracker_id: Optional[str] = None
 
-
 async def call(
-        session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
+    session: aiohttp.ClientSession, id: str, body: Optional[Body] = None
 ) -> Response:
     """
     Bulk Update Category Product Sorting
-    
+
     To bulk update category product sorting.
     批量更新分類中商品的排序
-    
+
     Path: PUT /categories/{id}/products_sorting
     """
     # 构建请求 URL
@@ -57,7 +55,7 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.put(
-            url, json=json_data, headers=headers
+        url, json=json_data, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()

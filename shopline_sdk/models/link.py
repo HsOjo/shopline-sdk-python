@@ -1,10 +1,15 @@
 """Shopline API 数据模型 - Link"""
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .media import Media
+    from .translatable import Translatable
+    from .status import status
 
-from .translatable import Translatable
 
 
 class Seo_ImageConfig(BaseModel):
@@ -14,13 +19,12 @@ class Seo_ImageConfig(BaseModel):
     url: Optional[str] = None
     """Media URL"""
 
-
 class Link(BaseModel):
     id: Optional[str] = None
     status: Optional[str] = None
     type: Optional[str] = None
     name: Optional[str] = None
-    name_translations: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None
     value_id: Optional[str] = None
     url_link: Optional[str] = None
     key: Optional[str] = None

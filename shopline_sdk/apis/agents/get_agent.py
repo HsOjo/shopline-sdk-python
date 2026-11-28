@@ -1,13 +1,13 @@
-from typing import List, Optional
-
+from typing import Any, Dict, List, Optional, Union
 import aiohttp
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ValidationError, Field
+from typing_extensions import Literal
 
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
+
 # 导入需要的模型
 from shopline_sdk.models.agent import Agent
-
 
 class Params(BaseModel):
     """查询参数模型"""
@@ -18,16 +18,15 @@ class Params(BaseModel):
     """Could only show certain parameters in the response
       結果只顯示哪些參數"""
 
-
 async def call(
-        session: aiohttp.ClientSession, id: str, params: Optional[Params] = None
+    session: aiohttp.ClientSession, id: str, params: Optional[Params] = None
 ) -> Agent:
     """
     Get Agent
-    
+
     To get agent information by inputing agent ID
     輸入員工ID取得該員工資訊
-    
+
     Path: GET /agents/{id}
     """
     # 构建请求 URL
@@ -46,13 +45,13 @@ async def call(
 
     # 发起 HTTP 请求
     async with session.get(
-            url, params=query_params, headers=headers
+        url, params=query_params, headers=headers
     ) as response:
         if response.status >= 400:
             error_data = await response.json()
             raise ShoplineAPIError(
                 status_code=response.status,
-                **error_data
+                error=error_data
             )
         response_data = await response.json()
 

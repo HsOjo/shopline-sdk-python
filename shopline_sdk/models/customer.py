@@ -1,17 +1,24 @@
 """Shopline API 数据模型 - Customer"""
 
 from typing import Any, Dict, List, Optional, Union
-
+from typing import TYPE_CHECKING
 from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .channel import Channel
-from .custom_field import CustomField
-from .membership_tier_rule import MembershipTierRule
-from .money import Money
-from .order_delivery_address import OrderDeliveryAddress
-from .translatable import Translatable
-from .utm_data import UtmData
+if TYPE_CHECKING:
+    from .agent import Agent
+    from .channel import Channel
+    from .custom_field import CustomField
+    from .membership_tier import MembershipTier
+    from .membership_tier_rule import MembershipTierRule
+    from .money import Money
+    from .order import Order
+    from .order_delivery import OrderDelivery
+    from .order_delivery_address import OrderDeliveryAddress
+    from .translatable import Translatable
+    from .utm_data import UtmData
+    from .status import status
+
 
 
 class Membership_TierConfig(BaseModel):
@@ -20,7 +27,7 @@ class Membership_TierConfig(BaseModel):
     """Membership tier's ID 會員等級ID"""
     level: Optional[int] = None
     """Level of Current Membership Tier 等級高低"""
-    name_translations: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None
     status: Optional[str] = None
     """Membership tier's status 會員等級狀態"""
 
@@ -47,7 +54,7 @@ class Current_Membership_Tier_InfoConfig(BaseModel):
     """Membership tier's ID 會員等級ID"""
     level: Optional[int] = None
     """Level of Current Membership Tier 等級高低"""
-    name_translations: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None
     merchant_id: Optional[str] = None
     """merchant ID"""
     exclusive_product_count: Optional[int] = None
@@ -56,7 +63,7 @@ class Current_Membership_Tier_InfoConfig(BaseModel):
     """Number of promotions in this membership tier  這個會員級別的優惠數目"""
     valid_period: Optional[Dict[str, Any]] = None
     """Valid period of this membership tier  這個會員級別的有效時段"""
-    membership_tier_rules: Optional[List[MembershipTierRule]] = None
+    membership_tier_rules: "Optional[List[MembershipTierRule]]" = None
     created_at: Optional[str] = None
     updated_at: Optional[str] = None
 
@@ -71,7 +78,7 @@ class Orders_TotalsItem(BaseModel):
     """Item model for orders_totals"""
     id: Optional[str] = None
     """Order ID 訂單ID"""
-    total: Optional[Money] = None
+    total: "Optional[Money]" = None
     platform: Optional[str] = None
     """The platform that creates the order 創建此訂單的平台"""
 
@@ -88,7 +95,6 @@ class Member_Info_RewardConfig(BaseModel):
     """The user credits of the rewards.  獎賞的購物金   If the merchant did not choose to offer a shopping credit reward, it will be null.  如果店家沒有選擇提供購物金獎賞，則為 null"""
     member_points: Optional[int] = None
     """The member points of the rewards.  獎賞的會員點數   If the merchant did not choose to offer a member point reward, it will be null.  如果店家沒有選擇提供會員點數獎賞，則為 null"""
-
 
 class Customer(BaseModel):
     id: Optional[str] = None
@@ -125,7 +131,7 @@ class Customer(BaseModel):
     """Customer Locale Code 顧客使用前台之語言"""
     order_count: Optional[int] = None
     """Customer Order Number 顧客累積訂單數"""
-    orders_total_sum: Optional[Money] = None
+    orders_total_sum: "Optional[Money]" = None
     is_member: Optional[bool] = None
     """Is the customer a member? 顧客是否為會員？"""
     is_blacklisted: Optional[bool] = None
@@ -136,10 +142,10 @@ class Customer(BaseModel):
     """Current Customer Credits 顧客購物金餘額"""
     member_point_balance: Optional[int] = None
     """Current Member Points 顧客會員點數餘額"""
-    custom_data: Optional[List[CustomField]] = None
+    custom_data: "Optional[List[CustomField]]" = None
     membership_tier: Optional[Membership_TierConfig] = None
     """Membership Tier Data 顧客會員等級"""
-    delivery_addresses: Optional[List[OrderDeliveryAddress]] = None
+    delivery_addresses: "Optional[List[OrderDeliveryAddress]]" = None
     """Customer's Delivery Addresses 顧客送貨地址"""
     subscribed_email_types: Optional[List[str]] = None
     """Subscribed Email Types 訂閱消息類型"""
@@ -161,7 +167,7 @@ class Customer(BaseModel):
     """Holds the timestamp of the previous sign in 顧客上一次登入時間"""
     registered_at: Optional[str] = None
     """Customer register's Date and time 顧客註冊時間"""
-    registered_from_channel: Optional[Channel] = None
+    registered_from_channel: "Optional[Channel]" = None
     created_by: Optional[Union[Literal['shop', 'admin', 'openapi', 'shop_crm', 'pos'], str]] = None
     """顧客建立來源 "shop" 來自前台網站  "admin" 來自後台 "openapi" 由open api創建  "shop_crm" 來自 kiosk "pos"來自 POS"""
     created_by_channel: Optional[str] = None
@@ -172,7 +178,7 @@ class Customer(BaseModel):
     """Membership expiry date 會籍到期日"""
     confirmed_at: Optional[str] = None
     """timestamp of the email verification 顧客確認電郵注册時間"""
-    utm_data: Optional[UtmData] = None
+    utm_data: "Optional[UtmData]" = None
     referral_code: Optional[str] = None
     """Referral code 推薦碼"""
     offline_referral_registered_at: Optional[str] = None

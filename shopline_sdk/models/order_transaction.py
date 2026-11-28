@@ -1,11 +1,16 @@
 """Shopline API 数据模型 - OrderTransaction"""
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
-
-from .agent import Agent
-from .pos_payment import PosPayment
+if TYPE_CHECKING:
+    from .agent import Agent
+    from .invoice import Invoice
+    from .order import Order
+    from .payment import Payment
+    from .pos_payment import PosPayment
 
 
 class OrderTransaction(BaseModel):
@@ -19,11 +24,11 @@ class OrderTransaction(BaseModel):
     """Transaction Number"""
     created_at: Optional[str] = None
     """Transaction Created Time"""
-    payments: Optional[List[PosPayment]] = None
+    payments: "Optional[List[PosPayment]]" = None
     """Transaction Payment methods"""
     invoice_number: Optional[List[str]] = None
     """Invoice numbers"""
-    agent: Optional[Agent] = None
+    agent: "Optional[Agent]" = None
     """Transaction Agent   操作人員"""
     order_number: Optional[List[str]] = None
     """Order Number"""

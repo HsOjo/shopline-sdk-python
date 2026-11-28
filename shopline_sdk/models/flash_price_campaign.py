@@ -1,23 +1,28 @@
 """Shopline API 数据模型 - FlashPriceCampaign"""
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
+from typing_extensions import Literal
 
-from pydantic import BaseModel
+if TYPE_CHECKING:
+    from .merchant import Merchant
+    from .money import Money
+    from .product import Product
+    from .translatable import Translatable
 
-from .money import Money
 
 
 class Price_SetsItem(BaseModel):
     """Item model for price_sets"""
     id: Optional[str] = None
     """The id of the price set 商品價格組的ID"""
-    price: Optional[Money] = None
-    price_sale: Optional[Money] = None
+    price: "Optional[Money]" = None
+    price_sale: "Optional[Money]" = None
     product: Optional[Dict[str, Any]] = None
     """The product that applied this price set 商品限時促銷價活動的商品"""
     price_details: Optional[List[Dict[str, Any]]] = None
     """The price sets of the variations of the product of this event 商品限時促銷價活動的商品規格價錢組"""
-
 
 class FlashPriceCampaign(BaseModel):
     id: Optional[str] = None

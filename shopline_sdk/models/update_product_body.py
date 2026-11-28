@@ -1,107 +1,82 @@
 """Shopline API 数据模型 - UpdateProductBody"""
 
 from typing import Any, Dict, List, Optional, Union
-
-from pydantic import BaseModel
+from typing import TYPE_CHECKING
+from pydantic import BaseModel, Field
 from typing_extensions import Literal
 
-from .product_variation import ProductVariation
-from .translatable import Translatable
+if TYPE_CHECKING:
+    from .category import Category
+    from .product import Product
+    from .product_variation import ProductVariation
+    from .tax import Tax
+    from .translatable import Translatable
+    from .status import status
+
 
 
 class Variant_Custom_Type_TranslationsItem(BaseModel):
     """Item model for variant_custom_type_translations"""
-    name_translations: Optional[Translatable] = None
+    name_translations: "Optional[Translatable]" = None
     type: Optional[str] = None
-
-
-class Variant_OptionsItem(BaseModel):
-    """Item model for variant_options"""
-    id: Optional[str] = None
-    name_translations: Optional[Translatable] = None
-    type: Optional[Union[Literal['color', 'size', 'custom_1', 'custom_2', 'custom_3'], str]] = None
-    media: Optional[Dict[str, Any]] = None
-    index: Optional[int] = None
 
 
 class Feed_VariationsConfig(BaseModel):
     """Configuration model for feed_variations"""
-    color: Optional[Union[Dict[str, Any], str]] = None
+    color: Optional[Union[Union[Dict[str, Any], str], str]] = None
     """Color 產品資訊 - 顏色 -  有規格商品請將請求帶在 variations 欄位中  Requests for products with variants must include them in the variations field.  若為有規格商品且規格類型為顏色，則不允許調整產品資訊 - 顏色  If the type of variant_options is color, feed_variations.color is not allowed to change."""
-    size: Optional[Union[Dict[str, Any], str]] = None
+    size: Optional[Union[Union[Dict[str, Any], str], str]] = None
     """Size 產品資訊 - 尺寸 - 有規格商品請將請求帶在 variations 欄位中  Requests for products with variants must include them in the variations field.  若為有規格商品且規格類型為尺寸，則不允許調整產品資訊 - 尺寸  If the type of variant_options is size, feed_variations.size is not allowed to change."""
     material: Optional[str] = None
     """Material 產品資訊 - 材質 - 有規格商品請將請求帶在 variations 欄位中  Requests for products with variants must include them in the variations field."""
 
-
 class UpdateProductBody(BaseModel):
     """Payload for updating product"""
-    title_translations: Optional[Translatable] = None
-    summary_translations: Optional[Translatable] = None
-    description_translations: Optional[Translatable] = None
-    """Product Description 商品描述"""
+    title_translations: "Optional[Translatable]" = None
+    summary_translations: "Optional[Translatable]" = None
+    description_translations: "Optional[Translatable]" = None
     show_custom_related_products: Optional[bool] = None
-    """Show Custom Related products 顯示相關商品"""
     related_product_ids: Optional[List[str]] = None
-    """Custom related products 自訂相關商品"""
     same_price: Optional[bool] = None
-    """Main Product and Variation Product share the same price (Including original price and member price)  規格商品是否皆同主商品價格，包含原價格與會員價  1. If same price is true, main product price is required and will be apply to all variation prices  2. If same price is false, variation price is required and each variation can apply different prices."""
     location_id: Optional[str] = None
-    """Stock Unit Number 儲位編號"""
     sku: Optional[str] = None
-    """Stock Keeping Unit 商品貨號"""
-    seo_title_translations: Optional[Translatable] = None
-    """Title of SEO SEO優化標題"""
-    seo_description_translations: Optional[Translatable] = None
-    """Description of SEO SEO優化描述"""
+    seo_title_translations: "Optional[Translatable]" = None
+    seo_description_translations: "Optional[Translatable]" = None
     seo_keywords: Optional[str] = None
-    """Keywords of SEO SEO關鍵字  *Keywords should be separated by commas (,) max length 160 characters.  關鍵字以逗號(,)分隔, 最長 160字"""
     link: Optional[str] = None
     is_reminder_active: Optional[bool] = None
-    """Out-Of-Stock Reminder 商品缺貨是否提醒"""
     is_preorder: Optional[bool] = None
-    """Pre-ordered or not 是否開放預購"""
     preorder_limit: Optional[int] = None
-    """Pre-ordere Limit 預購上限"""
-    preorder_note_translations: Optional[Translatable] = None
-    """Pre-order Note Info 預購資訊"""
+    preorder_note_translations: "Optional[Translatable]" = None
     max_order_quantity: Optional[int] = None
-    """set maximum quantity per purchase for this product  商品單次購買上限  *-1 represents there's no quantity limit for each purchase  -1代表無商品單次購買的上限"""
     weight: Optional[float] = None
-    """Product's Weight (kg) 商品重量 (公斤)"""
     tags: Optional[str] = None
     """Tags 標籤  *Tags are used to search products at the admin panel and help set up the product-related coupons.  標籤功能用作商品搜尋，並能為指定商品設置優惠券的用途。"""
     blacklisted_delivery_option_ids: Optional[List[str]] = None
-    """Excluded Delivery Options 排除的送貨方式"""
     blacklisted_payment_ids: Optional[List[str]] = None
-    """Excluded Payment Options 排除的付款方式"""
     available_start_time: Optional[str] = None
+    """Available start time, optional, accurate to the minute.  It is recommended to set it to a future time.  When both the start time and end time are left blank, there is no restriction on the product’s sale period.  When only the start time is set, the product cannot be sold before the start time.  It can be sold from the start time onward, with no end time for the sale.  When both the start time and end time are set, and the start time is earlier than the end time, the product can be sold from the start time onward; it cannot be sold once the end time is reached.  If the end time is earlier than or equal to the start time, the setting will become invalid.  The product may not be added to the shopping cart, or checkout may fail.  If only the end time is set, the setting will also become invalid and may prevent customers from completing checkout.  銷售開始時間，選填，精確至分鐘。  建議設定為未來時間。  開始時間與結束時間皆留空時，表示不限制商品的銷售時間。  僅設定開始時間時，商品在開始時間前不可售；自開始時間起可售，且沒有銷售結束時間。  若同時設定開始時間與結束時間，且開始時間早於結束時間時，商品自開始時間起可售；結束時間到達後即不可售。  若結束時間早於或等於開始時間，則屬於無效資料，商品可能無法加入購物車或完成結帳。  若僅設定結束時間，也屬於無效資料，可能導致顧客無法完成結帳。"""
     available_end_time: Optional[str] = None
+    """Available end time, optional, accurate to the minute.  It is recommended to set it to a future time.  If available_start_time is also set, the end time must be later than the start time.  銷售結束時間，選填，精確至分鐘。  建議設定為未來時間。  若同時設定銷售開始時間，則結束時間必須晚於開始時間。"""
     schedule_publish_at: Optional[str] = None
     category_ids: Optional[List[str]] = None
-    """Categories' IDs 商品所屬分類之ID"""
     tax_type: Optional[str] = None
     """Tax type 國內稅項"""
     oversea_tax_type: Optional[str] = None
     """Oversea tax type 海外稅項"""
     status: Optional[Union[Literal['active', 'draft', 'removed', 'hidden'], str]] = None
-    """Product's status 商品狀態 - true: Published 上架  false: Unpublished 下架 "active": Published 上架 "draft": Unpublished 下架  "hidden": hidden 隱藏  Default: false"""
     images: Optional[List[str]] = None
     detail_images: Optional[List[str]] = None
     """Additional Product Photos 更多商品圖片"""
     gtin: Optional[str] = None
     """Barcode 商品條碼編號 - 有規格商品請將請求帶在 variations 欄位中  Requests for products with variants must include them in the variant_options field."""
     barcode_type: Optional[Union[Literal['Code 128', 'Bookland EAN', 'ISBN'], str]] = None
-    """Barcode type 商品條碼編號類別"""
     variant_custom_type_translations: Optional[List[Variant_Custom_Type_TranslationsItem]] = None
-    variant_options: Optional[List[Variant_OptionsItem]] = None
-    """Product Variations 商品規格 -  Maximum 3 types of variant option for a product, type allow (color, size, custom_1, custom_2, custom_3)  最多支援三種不同的 type, type 支援(color, size, custom_1, custom_2, custom_3)"""
+    variant_options: Optional[List[Dict[str, Any]]] = None
     is_replace_variations: Optional[bool] = None
     """Is replacing variations? 是否更換全部規格?"""
-    variations: Optional[List[ProductVariation]] = None
-    """Product Variations Data 商品規格資訊"""
+    variations: "Optional[List[ProductVariation]]" = None
     unlimited_quantity: Optional[bool] = None
-    """Unlimited product quantity or not. 商品數量是否無限"""
     default_show_image_selector: Optional[bool] = None
     """Show variation photos. 展示商品規格圖像。"""
     allow_gift: Optional[bool] = None
@@ -122,3 +97,5 @@ class UpdateProductBody(BaseModel):
     """Manufacturer Part Number 製造編號 - 有規格商品請將請求帶在 variations 欄位中  Requests for products with variants must include them in the variant_options field."""
     feed_variations: Optional[Union[Feed_VariationsConfig, List[Feed_VariationsConfig]]] = None
     """Feed Variations 產品資訊 - 顏色、尺寸、材質"""
+    cart_tag_id: Optional[str] = None
+    """Product Attribute 商品屬性設置"""
