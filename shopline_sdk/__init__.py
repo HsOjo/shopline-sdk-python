@@ -12,7 +12,9 @@ from . import models
 from . import apis
 from .client import ShoplineAPIClient
 from .exceptions import *
+from .response_validation import parse_response
 
 __all__ = [
+    "parse_response",
     "ShoplineAPIClient",
 ]

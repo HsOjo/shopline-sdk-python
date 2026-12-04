@@ -6,6 +6,9 @@ from typing_extensions import Literal
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
 
+# 导入统一响应解析
+from shopline_sdk.response_validation import parse_response
+
 # 导入需要的模型
 from shopline_sdk.models.event_trackers import EventTrackers
 from shopline_sdk.models.server_error import ServerError
@@ -90,5 +93,5 @@ async def call(
             )
         response_data = await response.json()
 
-        # 验证并返回响应数据
-        return EventTrackers(**response_data)
+        # 统一响应解析
+        return parse_response(EventTrackers, response_data, operation="GET /event_trackers")

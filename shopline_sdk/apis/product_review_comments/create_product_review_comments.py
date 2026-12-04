@@ -6,6 +6,9 @@ from typing_extensions import Literal
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
 
+# 导入统一响应解析
+from shopline_sdk.response_validation import parse_response
+
 # 导入需要的模型
 from shopline_sdk.models.create_product_review_comment_body import CreateProductReviewCommentBody as Body
 from shopline_sdk.models.product_review_comment import ProductReviewComment
@@ -42,5 +45,5 @@ async def call(
             )
         response_data = await response.json()
 
-        # 验证并返回响应数据
-        return ProductReviewComment(**response_data)
+        # 统一响应解析
+        return parse_response(ProductReviewComment, response_data, operation="POST /product_review_comments")

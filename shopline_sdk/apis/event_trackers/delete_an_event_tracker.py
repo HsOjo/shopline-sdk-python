@@ -6,6 +6,9 @@ from typing_extensions import Literal
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
 
+# 导入统一响应解析
+from shopline_sdk.response_validation import parse_response
+
 class Params(BaseModel):
     """查询参数模型"""
     version: Optional[str] = None
@@ -53,5 +56,5 @@ async def call(
             )
         response_data = await response.json()
 
-        # 验证并返回响应数据
-        return Response(**response_data)
+        # 统一响应解析
+        return parse_response(Response, response_data, operation="DELETE /event_trackers/{id}")

@@ -6,6 +6,9 @@ from typing_extensions import Literal
 # 导入异常类
 from shopline_sdk.exceptions import ShoplineAPIError
 
+# 导入统一响应解析
+from shopline_sdk.response_validation import parse_response
+
 # 导入需要的模型
 from shopline_sdk.models.bad_request_error import BadRequestError
 from shopline_sdk.models.not_found_error import NotFoundError
@@ -85,5 +88,5 @@ async def call(
             )
         response_data = await response.json()
 
-        # 验证并返回响应数据
-        return ProductVariation(**response_data)
+        # 统一响应解析
+        return parse_response(ProductVariation, response_data, operation="PUT /products/{product_id}/variations/{id}/update_price")
